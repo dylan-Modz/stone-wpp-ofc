@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.0.7-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.0.7 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.0.8-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.0.8 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -43,7 +43,6 @@
 - Corrige o host de download de mídias quando a mensagem contém `a.whatsapp.net` e um `directPath`.
 - Usa `WIN_HYBRID` para o perfil Windows Desktop com sincronização completa de histórico.
 - Mantém a versão interna do WhatsApp Web e as extensões da Stone.
-- Inclui testes de regressão para as duas correções.
 
 ## 🚀 Stone WPP 1.0.7 — novidades e melhorias
 

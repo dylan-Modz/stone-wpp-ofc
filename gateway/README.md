@@ -47,10 +47,10 @@ Após a confirmação no WhatsApp, o serviço pode pedir que o socket reinicie (
 Para conferir apenas o estado de uma conexão no mesmo aparelho:
 
 ```bash
-curl -sS -H "Authorization: Bearer $(cat ~/.stone-token-teste)" http://127.0.0.1:3018/v1/sessions
+curl -sS -H "Authorization: Bearer ${STONE_API_TOKEN}" http://127.0.0.1:3017/v1/sessions
 ```
 
-A porta `3018` é a usada no teste do Termux; para a porta padrão, ajuste para `3017`. Evite tentar vincular repetidamente a conta enquanto uma reconexão já estiver em andamento.
+Evite tentar vincular repetidamente a conta enquanto uma reconexão já estiver em andamento.
 
 
 ## Logs do Gateway e sessões antigas
