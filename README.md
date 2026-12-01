@@ -38,6 +38,13 @@
 
 ---
 
+## 🚀 Stone WPP 1.0.9 — correções da Baileys 7.0.0
+
+- Corrige o host de download de mídias quando a mensagem contém `a.whatsapp.net` e um `directPath`.
+- Usa `WIN_HYBRID` para o perfil Windows Desktop com sincronização completa de histórico.
+- Mantém a versão interna do WhatsApp Web e as extensões da Stone.
+- Inclui testes de regressão para as duas correções.
+
 ## 🚀 Stone WPP 1.0.7 — novidades e melhorias
 
 A **1.0.7** apresenta um módulo totalmente novo de chamadas e aperfeiçoa recursos que a Stone WPP já oferecia.
