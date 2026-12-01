@@ -38,7 +38,7 @@
 
 ---
 
-## 🚀 Stone WPP 1.0.9 — correções da Baileys 7.0.0
+## 🚀 Stone WPP 1.0.8 — correções da Baileys 7.0.0
 
 - Corrige o host de download de mídias quando a mensagem contém `a.whatsapp.net` e um `directPath`.
 - Usa `WIN_HYBRID` para o perfil Windows Desktop com sincronização completa de histórico.
