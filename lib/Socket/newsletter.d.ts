@@ -1,6 +1,9 @@
+export { sendTextNewsletterStatus } from './newsletter-status.js';
 import type { SocketConfig, WAMediaUpload } from '../Types/index.js';
 import type { NewsletterMetadata, NewsletterUpdate } from '../Types/index.js';
 export declare const makeNewsletterSocket: (config: SocketConfig) => {
+    /** Experimental: requires server-side channel eligibility. */
+    sendNewsletterStatus: import('./newsletter-status.js').SendNewsletterStatus;
     newsletterCreate: (name: string, description?: string) => Promise<NewsletterMetadata>;
     newsletterUpdate: (jid: string, updates: NewsletterUpdate) => Promise<unknown>;
     newsletterSubscribers: (jid: string) => Promise<{
