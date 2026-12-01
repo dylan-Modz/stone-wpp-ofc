@@ -1,4 +1,6 @@
 export type StoneCallEvent = 'incoming' | 'state' | 'ended'
+export type StoneCallMediaEvent = 'peer_mute' | 'mute_requested' | 'inbound_audio' | 'participant_audio' | 'participant_media' | 'inbound_video' | 'inbound_video_rtp' | 'screen_share' | 'peer_video_state' | 'video_upgraded' | 'participants_changed' | 'outbound_audio_finished' | 'reaction' | 'hand_raise'
+export interface StoneCallMediaPayload { call?: unknown; participantJid?: string | null; pcm?: Float32Array; [key: string]: unknown }
 export interface StoneCallInfo {
   callId: string
   id: string
@@ -38,7 +40,10 @@ export interface StoneCalls {
   on(event: StoneCallEvent, handler: (call: StoneCallInfo) => void): StoneCalls
   once(event: StoneCallEvent, handler: (call: StoneCallInfo) => void): StoneCalls
   off(event: StoneCallEvent, handler: (call: StoneCallInfo) => void): StoneCalls
-  enableVoip(options?: { maxConcurrentCalls?: number; useRawUdpTransport?: boolean; logLevel?: string }): Promise<StoneCallCapabilities>
+  on(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
+  once(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
+  off(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
+  enableVoip(options?: { maxConcurrentCalls?: number; useRawUdpTransport?: boolean; logLevel?: string; participantAudio?: boolean }): Promise<StoneCallCapabilities>
   getVoipStatus(): { initialized: boolean; initializing: boolean; error: { code: string; message: string } | null }
   getCapabilities(): StoneCallCapabilities
   getCall(callId: string): StoneCallInfo | null
@@ -65,6 +70,17 @@ export interface StoneCalls {
   getLiveBufferMs(callId: string): number
   getFeedWatermarksMs(callId: string): unknown
   setMute(callId: string, muted: boolean): void
+  requestParticipantMute(callId: string, participantJid: string): Promise<void>
+  setHandRaised(callId: string, raised: boolean): Promise<void>
+  setScreenShare(callId: string, sharing: boolean): Promise<void>
+  sendReaction(callId: string, reaction: string): boolean
+  setVideoEnabled(callId: string, enabled: boolean): Promise<void>
+  setVideoSubscriptions(callId: string, subscriptions: ReadonlyArray<{ participantJid: string; quality?: number }> | null): void
+  requestVideoUpgrade(callId: string): Promise<string>
+  acceptVideoUpgrade(callId: string): Promise<void>
+  rejectVideoUpgrade(callId: string): Promise<void>
+  cancelVideoUpgrade(callId: string): Promise<void>
+  feedLiveVideo(callId: string, data: Uint8Array, timestampUs: number): number
   destroy(): void
 }
 export declare function createStoneCalls(socket: {

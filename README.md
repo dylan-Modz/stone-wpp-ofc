@@ -43,6 +43,10 @@
 - Corrige o host de download de mídias quando a mensagem contém `a.whatsapp.net` e um `directPath`.
 - Usa `WIN_HYBRID` para o perfil Windows Desktop com sincronização completa de histórico.
 - Mantém a versão interna do WhatsApp Web e as extensões da Stone.
+- Integra o motor VoIP e os módulos de mídia internamente, usando a mesma sessão autenticada.
+- Acrescenta controles de chamadas, reações, mão levantada e opções de vídeo experimental.
+- Aprimora o tratamento de figurinhas com áudio e Lottie, incluindo o reconhecimento de mídia no envio e download.
+- Preserva o contexto de mensagens citadas e temporárias dentro dos envelopes.
 
 ## 🚀 Stone WPP 1.0.7 — novidades e melhorias
 

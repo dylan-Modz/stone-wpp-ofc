@@ -31702,6 +31702,7 @@ Message.prototype.messageHistoryBundle = null;
 Message.prototype.encCommentMessage = null;
 Message.prototype.bcallMessage = null;
 Message.prototype.lottieStickerMessage = null;
+Message.prototype.audioStickerMessage = null;
 Message.prototype.eventMessage = null;
 Message.prototype.encEventResponseMessage = null;
 Message.prototype.commentMessage = null;
@@ -31984,6 +31985,10 @@ Object.defineProperty(Message.prototype, "_lottieStickerMessage", {
 get: $util.oneOfGetter($oneOfFields = ["lottieStickerMessage"]),
 set: $util.oneOfSetter($oneOfFields)
 });
+Object.defineProperty(Message.prototype, "_audioStickerMessage", {
+get: $util.oneOfGetter($oneOfFields = ["audioStickerMessage"]),
+set: $util.oneOfSetter($oneOfFields)
+});
 Object.defineProperty(Message.prototype, "_eventMessage", {
 get: $util.oneOfGetter($oneOfFields = ["eventMessage"]),
 set: $util.oneOfSetter($oneOfFields)
@@ -32246,6 +32251,8 @@ if (m.bcallMessage != null && Object.hasOwnProperty.call(m, "bcallMessage"))
 $root.proto.Message.BCallMessage.encode(m.bcallMessage, w.uint32(578).fork()).ldelim();
 if (m.lottieStickerMessage != null && Object.hasOwnProperty.call(m, "lottieStickerMessage"))
 $root.proto.Message.FutureProofMessage.encode(m.lottieStickerMessage, w.uint32(594).fork()).ldelim();
+if (m.audioStickerMessage != null && Object.hasOwnProperty.call(m, "audioStickerMessage"))
+$root.proto.Message.FutureProofMessage.encode(m.audioStickerMessage, w.uint32(1074).fork()).ldelim();
 if (m.eventMessage != null && Object.hasOwnProperty.call(m, "eventMessage"))
 $root.proto.Message.EventMessage.encode(m.eventMessage, w.uint32(602).fork()).ldelim();
 if (m.encEventResponseMessage != null && Object.hasOwnProperty.call(m, "encEventResponseMessage"))
@@ -32569,6 +32576,10 @@ break;
 }
 case 74: {
 m.lottieStickerMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32());
+break;
+}
+case 134: {
+m.audioStickerMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32());
 break;
 }
 case 75: {
@@ -33021,6 +33032,11 @@ if (d.lottieStickerMessage != null) {
 if (typeof d.lottieStickerMessage !== "object")
 throw TypeError(".proto.Message.lottieStickerMessage: object expected");
 m.lottieStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(d.lottieStickerMessage);
+}
+if (d.audioStickerMessage != null) {
+if (typeof d.audioStickerMessage !== "object")
+throw TypeError(".proto.Message.audioStickerMessage: object expected");
+m.audioStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(d.audioStickerMessage);
 }
 if (d.eventMessage != null) {
 if (typeof d.eventMessage !== "object")
@@ -33502,6 +33518,11 @@ if (m.lottieStickerMessage != null && m.hasOwnProperty("lottieStickerMessage")) 
 d.lottieStickerMessage = $root.proto.Message.FutureProofMessage.toObject(m.lottieStickerMessage, o);
 if (o.oneofs)
 d._lottieStickerMessage = "lottieStickerMessage";
+}
+if (m.audioStickerMessage != null && m.hasOwnProperty("audioStickerMessage")) {
+d.audioStickerMessage = $root.proto.Message.FutureProofMessage.toObject(m.audioStickerMessage, o);
+if (o.oneofs)
+d._audioStickerMessage = "audioStickerMessage";
 }
 if (m.eventMessage != null && m.hasOwnProperty("eventMessage")) {
 d.eventMessage = $root.proto.Message.EventMessage.toObject(m.eventMessage, o);
