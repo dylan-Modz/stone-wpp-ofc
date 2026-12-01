@@ -82,9 +82,11 @@ O site oficial concentra os guias, exemplos e referências das funções dispon�
 | Conexão e autenticação | Sessão, eventos e reconexão |
 | Mensagens e mídias | Envio, recebimento, downloads e arquivos |
 | Grupos e comunidades | Administração e operações de grupos |
-| Canais | Recursos de canais do WhatsApp |
+| Canais | Recursos de canais do WhatsApp e publicação experimental de status |
 | Chamadas | Métodos e eventos do novo módulo VoIP |
 | Outros módulos | API, armazenamento e extensões |
+
+**Status em canais (experimental):** `stone.sendNewsletterStatus(jid, { text: 'Olá!' })` permite solicitar a publicação de um status em um canal administrado. A função fica no módulo de canais (`lib/Socket/newsletter-status.js`). O suporte depende da liberação do WhatsApp para o canal; o ACK sozinho não confirma a criação nem a exibição do status.
 
 ---
 
