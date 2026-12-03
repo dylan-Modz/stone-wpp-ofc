@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.0.8-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.0.8 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.0.9-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.0.9 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -37,6 +37,12 @@
 </div>
 
 ---
+
+## 🚀 Stone WPP 1.0.9 — correções de status
+
+- Recebe atualizações no novo formato de status do WhatsApp.
+- Corrige o encaminhamento das confirmações de recebimento (ACK) de status pelo fluxo de mensagens.
+- Evita o bloqueio da entrega de mensagens e recibos causado por status sem processamento, inclusive na sincronização offline.
 
 ## 🚀 Stone WPP 1.0.8 — melhorias e correções
 
