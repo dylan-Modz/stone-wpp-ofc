@@ -30,7 +30,10 @@ export type PossiblyExtendedCacheStore = CacheStore & {
 export type PatchedMessageWithRecipientJID = proto.IMessage & {
     recipientJid?: string;
 };
+export type NoiseCertificateRoot = { publicKey: Uint8Array; serial?: number };
 export type SocketConfig = {
+    /** Root override for dedicated test servers. Production uses the pinned root. */
+    noiseCertificateRoot?: NoiseCertificateRoot;
     /** the WS url to connect to WA */
     waWebSocketUrl: string | URL;
     /** Fails the connection if the socket times out in this interval */

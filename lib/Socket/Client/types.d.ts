@@ -2,6 +2,7 @@ import { EventEmitter } from 'events';
 import { URL } from 'url';
 import type { SocketConfig } from '../../Types/index.js';
 export declare abstract class AbstractSocketClient extends EventEmitter {
+    onListenerError?: (err: unknown, event: string | symbol) => void;
     url: URL;
     config: SocketConfig;
     abstract get isOpen(): boolean;

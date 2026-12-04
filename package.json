@@ -1,7 +1,7 @@
 {
   "name": "@stone-wpp/ofc",
   "type": "module",
-  "version": "1.0.9",
+  "version": "1.0.10",
   "description": "Stone WPP — biblioteca modular para WhatsApp em Node.js: conexão, mensagens, grupos, canais, armazenamento e extensões",
   "keywords": [
     "stone-wpp",
@@ -43,7 +43,7 @@
     "@hapi/boom": "^9.1.3",
     "async-mutex": "^0.5.0",
     "libmlow-wasm-fork": "^0.2.0",
-    "libsignal": "^6.0.0",
+    "libsignal": "^6.0.1",
     "lru-cache": "^11.1.0",
     "music-metadata": "^11.12.3",
     "p-queue": "^9.0.0",

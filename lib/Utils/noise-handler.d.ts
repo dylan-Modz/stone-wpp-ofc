@@ -1,12 +1,14 @@
 import { proto } from '../../Protocol/index.js';
-import type { KeyPair } from '../Types/index.js';
+import type { KeyPair, NoiseCertificateRoot } from '../Types/index.js';
 import type { BinaryNode } from '../WABinary/index.js';
 import type { ILogger } from './logger.js';
-export declare const makeNoiseHandler: ({ keyPair: { private: privateKey, public: publicKey }, NOISE_HEADER, logger, routingInfo }: {
+export declare const verifyNoiseCertificateChain: (certChain: Uint8Array, serverStaticKey: Uint8Array, root?: NoiseCertificateRoot) => void;
+export declare const makeNoiseHandler: ({ keyPair: { private: privateKey, public: publicKey }, NOISE_HEADER, logger, routingInfo, certificateRoot }: {
     keyPair: KeyPair;
     NOISE_HEADER: Uint8Array;
     logger: ILogger;
     routingInfo?: Buffer | undefined;
+    certificateRoot?: NoiseCertificateRoot;
 }) => {
     encrypt: (plaintext: Uint8Array) => Uint8Array;
     decrypt: (ciphertext: Uint8Array) => Uint8Array;
