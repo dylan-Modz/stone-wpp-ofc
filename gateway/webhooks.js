@@ -1,30 +1,18 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import { createHmac } from 'node:crypto'
-import { isIP } from 'node:net'
+import { webhookURL as validateURL, postWebhook } from './public-https.js'
 
 const EVENTS = new Set(['connection.update', 'messages.upsert', 'groups.update', 'call'])
 
-function validateURL(value) {
-  if (value === '') return ''
-  let url
-  try { url = new URL(value) } catch { throw Object.assign(new Error('invalid_webhook_url'), { status: 400 }) }
-  const host = url.hostname.toLowerCase().replace(/\.$/, '')
-  if (url.protocol !== 'https:' || url.username || url.password || !host || isIP(host) ||
-      host === 'localhost' || host.endsWith('.localhost') || host.endsWith('.local') ||
-      host.endsWith('.internal')) {
-    throw Object.assign(new Error('webhook_requires_public_https_hostname'), { status: 400 })
-  }
-  return url.toString()
-}
-
-export async function createWebhookService(dataDir, { logger = console, fetchImpl = fetch } = {}) {
+export async function createWebhookService(dataDir, { logger = console, fetchImpl = postWebhook } = {}) {
   const file = path.join(dataDir, 'gateway-webhook.json')
   let config = { url: '', secret: '', events: [...EVENTS], disabledReason: '' }
   let lastFailureLoggedAt = 0
   let configRevision = 0
   let writeQueue = Promise.resolve()
   let pendingSaves = 0
+  let activeDeliveries = 0
   try {
     const saved = JSON.parse(await fs.readFile(file, 'utf8'))
     config = { url: validateURL(saved.url || ''), secret: typeof saved.secret === 'string' ? saved.secret : '', events: [...EVENTS].filter(e => (saved.events || [...EVENTS]).includes(e)), disabledReason: typeof saved.disabledReason === 'string' ? saved.disabledReason : '' }
@@ -105,6 +93,11 @@ export async function createWebhookService(dataDir, { logger = console, fetchImp
     const body = JSON.stringify({ id: cryptoRandomId(), event, timestamp: new Date().toISOString(), data })
     const headers = { 'Content-Type': 'application/json', 'User-Agent': 'Stone-WPP-Gateway/1.0', 'X-Stone-Event': event }
     if (config.secret) headers['X-Stone-Signature'] = 'sha256=' + createHmac('sha256', config.secret).update(body).digest('hex')
+    if (activeDeliveries >= 8) {
+      logFailure('[stone-gateway] Limite de entregas simultâneas do webhook atingido.')
+      return
+    }
+    activeDeliveries++
     try {
       const r = await fetchImpl(target, { method: 'POST', headers, body, redirect: 'error', signal: AbortSignal.timeout(5000) })
       if (r.status === 401 || r.status === 403) {
@@ -116,6 +109,8 @@ export async function createWebhookService(dataDir, { logger = console, fetchImp
       }
     } catch {
       if (config.url === target && revision === configRevision) logFailure('[stone-gateway] Webhook indisponível; verifique a conexão com o destino.')
+    } finally {
+      activeDeliveries--
     }
   }
   function emit(event, data) { if (config.url && !config.disabledReason && config.events.includes(event)) void deliver(event, data) }
