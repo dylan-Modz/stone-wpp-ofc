@@ -1,5 +1,6 @@
 import type { WAMediaUploadFunction, WAUrlInfo } from '../Types/index.js';
 import type { ILogger } from './logger.js';
+export declare const assertPublicHttpUrl: (url: string) => Promise<string>;
 export type URLGenerationOptions = {
     thumbnailWidth: number;
     fetchOpts: {
