@@ -44,7 +44,7 @@ export interface StoneCalls {
   once(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
   off(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
   enableVoip(options?: { maxConcurrentCalls?: number; useRawUdpTransport?: boolean; logLevel?: string; participantAudio?: boolean }): Promise<StoneCallCapabilities>
-  getVoipStatus(): { initialized: boolean; initializing: boolean; error: { code: string; message: string } | null }
+  getVoipStatus(): { initialized: boolean; initializing: boolean; transport: string | null; transportFallback: boolean; lastCallState: { state: string; endReason: string | null } | null; error: { code: string; message: string } | null }
   getCapabilities(): StoneCallCapabilities
   getCall(callId: string): StoneCallInfo | null
   getCalls(): StoneCallInfo[]
