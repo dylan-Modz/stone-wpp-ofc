@@ -292,6 +292,8 @@ type MinimalRelayOptions = {
     messageId?: string;
     /** should we use group metadata cache, or fetch afresh from the server; default assumed to be "true" */
     useCachedGroupMetadata?: boolean;
+    /** Publicação exclusiva para assinantes de canal, quando disponível. */
+    newsletterSubscriberOnly?: boolean;
 };
 export type MessageRelayOptions = MinimalRelayOptions & {
     /** only send to a specific participant; used when a message decryption fails for a single user */
@@ -332,14 +334,16 @@ export type MessageGenerationOptionsFromContent = MiscMessageGenerationOptions &
 };
 export type WAMediaUploadFunction = (encFilePath: string, opts: {
     fileEncSha256B64: string;
-    mediaType: MediaType;
+    mediaType: MediaType | 'gif' | 'ptt' | 'ptv';
     timeoutMs?: number;
+    newsletter?: boolean;
 }) => Promise<{
     mediaUrl: string;
     directPath: string;
     meta_hmac?: string;
     ts?: number;
     fbid?: number;
+    handle?: string;
 }>;
 export type MediaGenerationOptions = {
     logger?: ILogger;

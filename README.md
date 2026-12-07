@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.0.9-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.0.9 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.0-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.0 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -38,52 +38,29 @@
 
 ---
 
-## 🚀 Stone WPP 1.0.9 — correções de status
+## 🚀 Stone WPP 1.1.0 — novidades e melhorias
 
-- Recebe atualizações no novo formato de status do WhatsApp.
-- Corrige o encaminhamento das confirmações de recebimento (ACK) de status pelo fluxo de mensagens.
-- Evita o bloqueio da entrega de mensagens e recibos causado por status sem processamento, inclusive na sincronização offline.
+- **Áudio VoIP:** buffer de transmissão com recuperação após interrupções, pré-buffer de 120 ms, transições suaves de 5 ms e proteção contra amostras PCM inválidas. Mantém o codec, o formato de áudio e o fluxo de negociação existentes.
+- **Diagnóstico de áudio:** contadores de interrupções, descartes, atrasos e nível do buffer do motor.
+- **Canais:** caminhos específicos de upload de mídias, metadados de mídia e identificador de upload, sem reutilizar o cache de mídia criptografada das conversas.
+- **Publicações em canais:** metadados de enquetes e opção experimental `newsletterSubscriberOnly`, sujeita ao suporte do WhatsApp.
+- **Mensagens:** preservação do contexto de mensagens enviadas por dispositivos vinculados.
+- **Conexão:** tratamento de rejeições no upgrade WebSocket sem deixar a conexão pendente.
+- **Chamadas:** preservação dos metadados de chamadas após timeout e aceitação, até encerramento ou expiração do cache.
+- **Mídias:** execução do FFmpeg sem shell, limite de tempo para miniaturas e correção da detecção do processador de imagens alternativo.
 
-## 🚀 Stone WPP 1.0.8 — melhorias e correções
+> O motor VoIP permanece experimental. A qualidade final depende também da rede, do áudio de origem e do ambiente de execução. As alterações de canais precisam de validação em uma sessão real.
 
-- Corrige o host de download de mídias quando a mensagem contém `a.whatsapp.net` e um `directPath`.
-- Usa `WIN_HYBRID` para o perfil Windows Desktop com sincronização completa de histórico.
-- Mantém a versão interna do WhatsApp Web e as extensões da Stone.
-- Integra o motor VoIP e os módulos de mídia internamente, usando a mesma sessão autenticada.
-- Acrescenta controles de chamadas, reações, mão levantada e opções de vídeo experimental.
-- Aprimora o tratamento de figurinhas com áudio e Lottie, incluindo o reconhecimento de mídia no envio e download.
-- Preserva o contexto de mensagens citadas e temporárias dentro dos envelopes.
+## 📋 Stone WPP 1.0.9 — melhorias anteriores consolidadas
 
-## 🚀 Stone WPP 1.0.7 — novidades e melhorias
-
-A **1.0.7** apresenta um módulo totalmente novo de chamadas e aperfeiçoa recursos que a Stone WPP já oferecia.
-
-### 🆕 Novidades desta versão
-
-**📞 VoIP — novo módulo experimental**
-
-A Stone agora oferece a interface `stone.calls` para trabalhar com chamadas usando **a mesma conexão autenticada do WhatsApp**.
-
-- **Chamadas de voz:** iniciar, atender, recusar e encerrar ligações.
-- **Música e áudio:** carregar arquivos de áudio e transmitir áudio em tempo real, conforme o suporte do ambiente.
-- **Eventos de chamadas:** acompanhar ligações recebidas, alterações de estado e encerramentos.
-- **Links e convites:** gerar links de chamada de voz ou vídeo e compartilhá-los com grupos.
-- **Chamadas em grupo:** novas interfaces para iniciar, entrar e sair de chamadas, ainda em caráter experimental.
-- **Controle do módulo:** consultar a disponibilidade dos recursos com `getVoipStatus()` e `getCapabilities()`.
-
-> **VoIP é uma funcionalidade nova e experimental.** Alguns recursos, especialmente as chamadas em grupo, dependem da compatibilidade com o WhatsApp e podem não estar disponíveis em todos os ambientes.
-
-**🔎 Novas ferramentas de diagnóstico**
-
-- `resolveJidMapping(jid)` — consulta o mapeamento conhecido entre identificadores PN e LID.
-- `inspectSignalSession(jid)` — consulta a existência de uma sessão criptográfica Signal.
-
-### 🛠️ Melhorias nas funções que já existiam
-
-- **Downloads de mídia:** recuperação aprimorada quando a URL direta responde com HTTP 403, 404 ou 410, tentando a URL original quando possível.
-- **Arquivos e descriptografia:** identificação mais clara de mídias sem chave e limites de espera para evitar processamento preso em tentativas de recuperação.
-- **Identificadores PN/LID:** tratamento aprimorado dos JIDs de usuários e dispositivos nas respostas da sincronização USync.
-- **Estabilidade e integração:** ajustes no tratamento dos eventos e na consistência das informações de sessão, mantendo os recursos de mensagens, grupos e canais.
+- Processamento de status e ACKs, inclusive na sincronização offline.
+- Correções de hosts de download e recuperação de mídias; limites de espera e diagnóstico de chaves ausentes.
+- Perfil Windows Desktop com sincronização de histórico.
+- Motor VoIP integrado à mesma sessão autenticada: iniciar, atender, recusar e encerrar chamadas; reprodução de arquivos, áudio ao vivo, eventos e links de chamada.
+- Reações, mão levantada, chamadas em grupo e opções experimentais de vídeo.
+- Figurinhas com áudio e Lottie, incluindo reconhecimento de mídia e preservação de envelopes de mensagens.
+- Diagnóstico de mapeamento PN/LID e sessões criptográficas.
+- Melhorias de estabilidade, identificação de dispositivos e integração de mensagens, grupos e canais.
 
 ---
 
