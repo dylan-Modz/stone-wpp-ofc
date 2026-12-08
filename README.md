@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.0-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.0 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.1-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.1 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -38,7 +38,33 @@
 
 ---
 
-## 🚀 Stone WPP 1.1.0 — novidades e melhorias
+## 🚀 Stone WPP 1.1.1 — novidades e melhorias
+
+- **Mensagens e mídias:** associação explícita de imagens e vídeos HD à mensagem original, sem recodificação automática. Mantém os álbuns existentes.
+- **Canais:** edição e exclusão pelo identificador original, confirmação de envio opcional, armazenamento limitado de IDs do servidor e metadados de enquetes corrigidos.
+- **Enquetes:** opções de imagem com SHA-256 e vínculo de imagens à enquete original.
+- **Chamadas:** processamento serializado por chamada e resolução PN/LID durante a sinalização, preservando o motor de áudio.
+- **Conexão:** revisão interna atualizada e fallback consistente.
+- **Dependências:** Sharp opcional; mantém os componentes internos necessários.
+
+> Os novos formatos de canais, HD e chamadas exigem testes reais em uma sessão autorizada. A associação HD não gera uma segunda cópia: forneça a mídia original e a cópia HD.
+
+**Mensagens e mídias — HD:** 
+
+```js
+const normal = await stone.sendMessage(jid, { image: fotoNormal })
+await stone.sendMessage(jid, { image: fotoHD, association: { type: 'HD', parent: normal.key } })
+```
+
+**Canais — edição e exclusão:**
+
+```js
+const post = await stone.sendMessage(canal, { text: 'Novidade' }, { newsletterWaitForAck: true })
+await stone.sendMessage(canal, { text: 'Novidade atualizada', edit: post.key })
+await stone.sendMessage(canal, { delete: post.key })
+```
+
+## 📋 Stone WPP 1.1.0 — melhorias anteriores
 
 - **Áudio VoIP:** buffer de transmissão com recuperação após interrupções, pré-buffer de 120 ms, transições suaves de 5 ms e proteção contra amostras PCM inválidas. Mantém o codec, o formato de áudio e o fluxo de negociação existentes.
 - **Diagnóstico de áudio:** contadores de interrupções, descartes, atrasos e nível do buffer do motor.
@@ -73,9 +99,9 @@ O site oficial concentra os guias, exemplos e referências das funções dispon�
 | Área | O que você encontra |
 | :--- | :--- |
 | Conexão e autenticação | Sessão, eventos e reconexão |
-| Mensagens e mídias | Envio, recebimento, downloads e arquivos |
+| Mensagens e mídias | Envio, recebimento, downloads, arquivos, associações HD e enquetes com imagens |
 | Grupos e comunidades | Administração e operações de grupos |
-| Canais | Recursos de canais do WhatsApp e publicação experimental de status |
+| Canais | Publicações, edição, exclusão, confirmação ACK, enquetes e status experimental |
 | Chamadas | Métodos e eventos do novo módulo VoIP |
 | Outros módulos | API, armazenamento e extensões |
 

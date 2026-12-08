@@ -93,6 +93,8 @@ export type PollMessageOptions = {
     name: string;
     selectableCount?: number;
     values: string[];
+    contentType?: 'TEXT' | 'IMAGE';
+    optionImageHashes?: Uint8Array[];
     /** 32 byte message secret to encrypt poll selections */
     messageSecret?: Uint8Array;
     toAnnouncementGroup?: boolean;
@@ -151,6 +153,8 @@ export type AnyMediaMessageContent = (({
 } & Editable & {
     /** key of the parent albumMessage to associate this media with */
     albumParentKey?: WAMessageKey;
+    /** Associa uma cópia HD ou uma imagem de enquete à mensagem original. */
+    association?: { type: keyof typeof proto.MessageAssociation.AssociationType | 'HD'; parent: WAMessageKey | WAMessage };
 };
 export type ButtonReplyInfo = {
     displayText: string;
@@ -294,6 +298,8 @@ type MinimalRelayOptions = {
     useCachedGroupMetadata?: boolean;
     /** Publicação exclusiva para assinantes de canal, quando disponível. */
     newsletterSubscriberOnly?: boolean;
+    /** Aguarda ACK para uma publicação em canal. */
+    newsletterWaitForAck?: boolean;
 };
 export type MessageRelayOptions = MinimalRelayOptions & {
     /** only send to a specific participant; used when a message decryption fails for a single user */
