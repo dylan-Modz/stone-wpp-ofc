@@ -166,6 +166,7 @@ export type StoneWPPEventMap = {
         groupId: string;
         participant: string;
         participantAlt?: string;
+        /** Empty string when the member removes their tag. */
         label: string;
         messageTimestamp?: number;
     };
