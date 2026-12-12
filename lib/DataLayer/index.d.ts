@@ -9,4 +9,7 @@ export interface StoneStore {
 export declare function createMemoryStore(initial?: Record<string, unknown>): StoneStore;
 export declare function createJsonStore(filename: string): Promise<StoneStore>;
 export declare function createSqliteStore(filename: string): Promise<StoneStore>;
-export declare function createStoneStore(options?: 'memory' | 'json' | 'sqlite' | {type?: 'memory' | 'json' | 'sqlite'; path?: string; initial?: Record<string, unknown>}): Promise<StoneStore>;
+export declare function createStoneStore(options?: 'memory' | 'json' | 'sqlite' | {type?: 'memory' | 'json' | 'sqlite'; path?: string; initial?: Record<string, unknown>} | {type:'postgres'; client: Parameters<typeof createPostgresStore>[0]; namespace?: string}): Promise<StoneStore>;
+
+/** O cliente/pool pertence à aplicação; close() não encerra o pool compartilhado. */
+export declare function createPostgresStore(client: { query(text: string, values?: any[]): Promise<{ rows: any[]; rowCount?: number | null }> }, options?: { namespace?: string }): Promise<StoneStore>;

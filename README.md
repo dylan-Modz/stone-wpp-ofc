@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.1-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.1 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.2-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.2 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -38,7 +38,69 @@
 
 ---
 
-## 🚀 Stone WPP 1.1.1 — novidades e melhorias
+## 🚀 Stone WPP 1.1.2 — novidades
+
+Novos métodos por categoria, mantendo a conexão, o VoIP e as extensões existentes.
+
+**Conta e perfil — QR de contato e foto de perfil**
+
+```js
+const link = await stone.getContactQRLink()
+console.log(link) // link de compartilhamento, não de pareamento
+const contato = await stone.resolveContactQRLink(link)
+console.log(contato.jid, contato.name)
+const foto = await stone.profilePictureInfo(jid, 'image')
+console.log(foto?.id, foto?.url)
+// Revoga o link anterior e solicita outro:
+const novoLink = await stone.revokeContactQRLink()
+```
+
+**Business — links comerciais**
+
+```js
+const empresa = await stone.resolveBusinessLink('https://wa.me/message/CODIGO')
+console.log(empresa.jid, empresa.name, empresa.message)
+```
+
+**Grupos e comunidades — consultas administrativas**
+
+```js
+const grupos = await stone.getCommonGroups(usuarioJid)
+const permissoes = await stone.groupPermissions(grupoJid)
+const participantes = await stone.communityFetchAllParticipants(comunidadeJid)
+console.log(grupos, permissoes, participantes)
+```
+
+Grupos em comum são calculados a partir dos grupos acessíveis à sessão e dos mapeamentos PN/LID conhecidos. Permissões são estimativas baseadas nos metadados, não garantias de autorização do servidor.
+
+**Canais — canais seguidos e recibos de visualização (experimental)**
+
+```js
+const canais = await stone.newsletterFetchAllFollowing()
+console.log(canais) // metadados brutos retornados pelo servidor
+// Use IDs de servidor de publicações realmente visualizadas.
+await stone.newsletterMarkViewed(canalJid, ['12345'])
+```
+
+**Armazenamento — PostgreSQL opcional**
+
+```js
+import { Pool } from 'pg'
+import { createPostgresStore } from '@stone-wpp/ofc'
+
+const pool = new Pool({ connectionString: process.env.DATABASE_URL })
+const store = await createPostgresStore(pool, { namespace: 'minha-aplicacao' })
+await store.set('config', { ativo: true })
+console.log(await store.get('config'))
+await store.close()
+await pool.end()
+```
+
+Instale `pg` no seu projeto se usar esse adaptador. O pool pertence à aplicação; namespaces isolam chaves no Store. O adaptador armazena JSON e não substitui automaticamente o armazenamento de credenciais.
+
+> Validação: verificações de lógica com respostas simuladas; operações de rede e PostgreSQL precisam de validação em um ambiente autorizado. A disponibilidade depende da conta e do servidor. Os demais recursos propostos não fazem parte desta entrega.
+
+## 📋 Stone WPP 1.1.1 — melhorias anteriores
 
 - **Mensagens e mídias:** associação explícita de imagens e vídeos HD à mensagem original, sem recodificação automática. Mantém os álbuns existentes.
 - **Canais:** edição e exclusão pelo identificador original, confirmação de envio opcional, armazenamento limitado de IDs do servidor e metadados de enquetes corrigidos.
