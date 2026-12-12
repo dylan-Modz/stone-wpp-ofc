@@ -186,6 +186,8 @@ export type InteractiveButtonItem = {
     sections?: unknown[];
 };
 export type InteractiveButtonOptions = {
+    /** Carrossel experimental, de 2 a 10 cards com mídia. */
+    cards?: import('../Socket/stone-message-actions.js').StoneCarouselCard[];
     text?: string;
     caption?: string;
     title?: string;

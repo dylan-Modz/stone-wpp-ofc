@@ -98,6 +98,35 @@ await pool.end()
 
 Instale `pg` no seu projeto se usar esse adaptador. O pool pertence à aplicação; namespaces isolam chaves no Store. O adaptador armazena JSON e não substitui automaticamente o armazenamento de credenciais.
 
+**Mensagens — carrosséis, votos e respostas a eventos (experimental)**
+
+```js
+await stone.sendCarouselMessage(jid, {
+  text: 'Escolha seu plano',
+  cards: [
+    { image: { url: './semanal.jpg' }, title: 'Semanal', body: '7 dias',
+      buttons: [{ id: 'plano7', text: 'Comprar' }] },
+    { image: { url: './mensal.jpg' }, title: 'Mensal', body: '30 dias',
+      buttons: [{ id: 'plano30', text: 'Comprar' }] }
+  ]
+})
+
+// Passe a mensagem original completa, não somente a chave:
+await stone.sendPollVote(enqueteOriginal, ['Sim'])
+await stone.sendEventResponse(eventoOriginal, 'going')
+```
+
+O carrossel usa o protocolo de mensagens interativas; cada card tem mídia e botões. Votos em enquetes de texto e respostas a eventos usam o segredo criptográfico da mensagem original. Enquetes de imagem não são suportadas pelo novo método. Não há confirmação de entrega ou exibição apenas pelo retorno do relay.
+
+**Autenticação e eventos — progresso de sincronização**
+
+```js
+stone.ev.on('connection.offline-preview', attrs => console.log(attrs))
+console.log(stone.getHistorySyncProgress())
+```
+
+A prévia expõe os atributos enviados pelo servidor, sem inventar contadores. O progresso retorna as fases observadas nesta sessão (lista vazia quando nenhum dado chegou); não é um percentual global.
+
 > Validação: verificações de lógica com respostas simuladas; operações de rede e PostgreSQL precisam de validação em um ambiente autorizado. A disponibilidade depende da conta e do servidor. Os demais recursos propostos não fazem parte desta entrega.
 
 ## 📋 Stone WPP 1.1.1 — melhorias anteriores

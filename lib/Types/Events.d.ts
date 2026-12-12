@@ -67,6 +67,8 @@ export type StoneWPPEventMap = {
     };
     /** connection state has been updated -- WS closed, opened, connecting etc. */
     'connection.update': Partial<ConnectionState>;
+    /** Atributos reais da prévia offline informada pelo servidor. */
+    'connection.offline-preview': Record<string, string>;
     /** credentials updated -- some metadata, keys or something */
     'creds.update': Partial<AuthenticationCreds>;
     /** set chats (history sync), everything is reverse chronologically sorted */
