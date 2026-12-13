@@ -271,3 +271,14 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 **STONE WPP • Conecte. Desenvolva. Evolua.**
 
 </div>
+
+### Bloks / A2UI (experimental)
+
+```js
+await stone.sendBloksWidget(jid, { component: 'Column', children: [
+  { component: 'Text', text: 'Teste de interface' },
+  { component: 'Button', child: { component: 'Text', text: '+' }, action: { call: 'preview' } }
+] }, { bodyText: 'Prévia', fallback: 'Teste de interface' })
+```
+
+A renderização e a entrega de eventos dependem do cliente receptor. O método não realiza ações de seguir canais automaticamente.
