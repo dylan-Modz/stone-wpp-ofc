@@ -77,6 +77,8 @@ Grupos em comum são calculados a partir dos grupos acessíveis à sessão e dos
 
 ```js
 const canais = await stone.newsletterFetchAllFollowing()
+const encontrados = await stone.newsletterDirectorySearch('figurinhas', { limit: 10 })
+// newsletterSearch é um atalho; resultados em encontrados.result
 console.log(canais) // metadados brutos retornados pelo servidor
 // Use IDs de servidor de publicações realmente visualizadas.
 await stone.newsletterMarkViewed(canalJid, ['12345'])
