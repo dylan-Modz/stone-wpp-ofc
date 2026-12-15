@@ -85,6 +85,7 @@ export declare class MessageRetryManager {
      * Get retry count for a message
      */
     getRetryCount(messageId: string): number;
+    restoreRetryCount(messageId: string, retryCount: number): void;
     /**
      * Check if message has exceeded maximum retry attempts
      */
