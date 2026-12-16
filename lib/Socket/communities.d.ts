@@ -106,6 +106,8 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
     })[]>;
     updateMemberLabel: (jid: string, memberLabel: string) => Promise<string>;
     updateMediaMessage: (message: import("../Types/index.js").WAMessage) => Promise<import("../Types/index.js").WAMessage>;
+    /** Solicita a exclusão de um status no grupo; exige chave original e permissão de administrador para publicações alheias. */
+    deleteGroupStatus: (jid: string, key: WAMessageKey) => Promise<string>;
     sendMessage: (jid: string, content: import("../Types/index.js").AnyMessageContent, options?: import("../Types/index.js").MiscMessageGenerationOptions) => Promise<import("../Types/index.js").WAMessage | undefined>;
     /** Experimental: requires server-side channel eligibility. */
     sendNewsletterStatus: import('./newsletter-status.js').SendNewsletterStatus;

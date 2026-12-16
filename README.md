@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.2-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.2 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.3-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.3 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -35,6 +35,21 @@
 <sub>Guias, referências, comandos, explicações e exemplos de uso organizados no site.</sub>
 
 </div>
+
+---
+
+## Stone WPP 1.1.3 — Exclusão de status de grupo
+
+O método `deleteGroupStatus(jid, key)` solicita a revogação da publicação de status do grupo para todos. Utilize a chave original recebida com `groupStatusMessage` ou `groupStatusMessageV2`:
+
+```js
+if (message.key.remoteJid.endsWith('@g.us') &&
+    (message.message?.groupStatusMessage || message.message?.groupStatusMessageV2)) {
+  await stone.deleteGroupStatus(message.key.remoteJid, message.key)
+}
+```
+
+Para publicações de outros membros, a conta precisa ser administradora. A resposta é o ID da solicitação enviada, não uma confirmação visual da exclusão em todos os aparelhos. Não utilize esse método em menções de status pessoais.
 
 ---
 
