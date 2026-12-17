@@ -143,6 +143,8 @@ export type AnyMediaMessageContent = (({
 } | ({
     sticker: WAMediaUpload;
     isAnimated?: boolean;
+    /** Ogg Opus ou MP4/M4A, até 1 MB e 30 segundos. */
+    sound?: WAMediaUpload;
 } & WithDimensions) | ({
     document: WAMediaUpload;
     mimetype: string;
