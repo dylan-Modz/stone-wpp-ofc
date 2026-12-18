@@ -31703,6 +31703,7 @@ Message.prototype.encCommentMessage = null;
 Message.prototype.bcallMessage = null;
 Message.prototype.lottieStickerMessage = null;
 Message.prototype.audioStickerMessage = null;
+Message.prototype.conditionalRevealMessage = null;
 Message.prototype.eventMessage = null;
 Message.prototype.encEventResponseMessage = null;
 Message.prototype.commentMessage = null;
@@ -31989,6 +31990,10 @@ Object.defineProperty(Message.prototype, "_audioStickerMessage", {
 get: $util.oneOfGetter($oneOfFields = ["audioStickerMessage"]),
 set: $util.oneOfSetter($oneOfFields)
 });
+Object.defineProperty(Message.prototype, "_conditionalRevealMessage", {
+get: $util.oneOfGetter($oneOfFields = ["conditionalRevealMessage"]),
+set: $util.oneOfSetter($oneOfFields)
+});
 Object.defineProperty(Message.prototype, "_eventMessage", {
 get: $util.oneOfGetter($oneOfFields = ["eventMessage"]),
 set: $util.oneOfSetter($oneOfFields)
@@ -32253,6 +32258,8 @@ if (m.lottieStickerMessage != null && Object.hasOwnProperty.call(m, "lottieStick
 $root.proto.Message.FutureProofMessage.encode(m.lottieStickerMessage, w.uint32(594).fork()).ldelim();
 if (m.audioStickerMessage != null && Object.hasOwnProperty.call(m, "audioStickerMessage"))
 $root.proto.Message.FutureProofMessage.encode(m.audioStickerMessage, w.uint32(1074).fork()).ldelim();
+if (m.conditionalRevealMessage != null && Object.hasOwnProperty.call(m, "conditionalRevealMessage"))
+$root.proto.Message.ConditionalRevealMessage.encode(m.conditionalRevealMessage, w.uint32(962).fork()).ldelim();
 if (m.eventMessage != null && Object.hasOwnProperty.call(m, "eventMessage"))
 $root.proto.Message.EventMessage.encode(m.eventMessage, w.uint32(602).fork()).ldelim();
 if (m.encEventResponseMessage != null && Object.hasOwnProperty.call(m, "encEventResponseMessage"))
@@ -32580,6 +32587,10 @@ break;
 }
 case 134: {
 m.audioStickerMessage = $root.proto.Message.FutureProofMessage.decode(r, r.uint32());
+break;
+}
+case 120: {
+m.conditionalRevealMessage = $root.proto.Message.ConditionalRevealMessage.decode(r, r.uint32());
 break;
 }
 case 75: {
@@ -33037,6 +33048,11 @@ if (d.audioStickerMessage != null) {
 if (typeof d.audioStickerMessage !== "object")
 throw TypeError(".proto.Message.audioStickerMessage: object expected");
 m.audioStickerMessage = $root.proto.Message.FutureProofMessage.fromObject(d.audioStickerMessage);
+}
+if (d.conditionalRevealMessage != null) {
+if (typeof d.conditionalRevealMessage !== "object")
+throw TypeError(".proto.Message.conditionalRevealMessage: object expected");
+m.conditionalRevealMessage = $root.proto.Message.ConditionalRevealMessage.fromObject(d.conditionalRevealMessage);
 }
 if (d.eventMessage != null) {
 if (typeof d.eventMessage !== "object")
@@ -33523,6 +33539,11 @@ if (m.audioStickerMessage != null && m.hasOwnProperty("audioStickerMessage")) {
 d.audioStickerMessage = $root.proto.Message.FutureProofMessage.toObject(m.audioStickerMessage, o);
 if (o.oneofs)
 d._audioStickerMessage = "audioStickerMessage";
+}
+if (m.conditionalRevealMessage != null && m.hasOwnProperty("conditionalRevealMessage")) {
+d.conditionalRevealMessage = $root.proto.Message.ConditionalRevealMessage.toObject(m.conditionalRevealMessage, o);
+if (o.oneofs)
+d._conditionalRevealMessage = "conditionalRevealMessage";
 }
 if (m.eventMessage != null && m.hasOwnProperty("eventMessage")) {
 d.eventMessage = $root.proto.Message.EventMessage.toObject(m.eventMessage, o);
@@ -37073,6 +37094,195 @@ typeUrlPrefix = "type.googleapis.com";
 return typeUrlPrefix + "/proto.Message.CommentMessage";
 };
 return CommentMessage;
+})();
+Message.ConditionalRevealMessage = (function() {
+function ConditionalRevealMessage(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ConditionalRevealMessage.prototype.encPayload = null;
+ConditionalRevealMessage.prototype.encIv = null;
+ConditionalRevealMessage.prototype.conditionalRevealMessageType = null;
+ConditionalRevealMessage.prototype.revealKeyId = null;
+let $oneOfFields;
+Object.defineProperty(ConditionalRevealMessage.prototype, "_encPayload", {
+get: $util.oneOfGetter($oneOfFields = ["encPayload"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ConditionalRevealMessage.prototype, "_encIv", {
+get: $util.oneOfGetter($oneOfFields = ["encIv"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ConditionalRevealMessage.prototype, "_conditionalRevealMessageType", {
+get: $util.oneOfGetter($oneOfFields = ["conditionalRevealMessageType"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ConditionalRevealMessage.prototype, "_revealKeyId", {
+get: $util.oneOfGetter($oneOfFields = ["revealKeyId"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ConditionalRevealMessage.create = function create(properties) {
+return new ConditionalRevealMessage(properties);
+};
+ConditionalRevealMessage.encode = function encode(m, w, q) {
+if (!w)
+w = $Writer.create();
+if (q === undefined)
+q = 0;
+if (q > $util.recursionLimit)
+throw Error("max depth exceeded");
+if (m.encPayload != null && Object.hasOwnProperty.call(m, "encPayload"))
+w.uint32(10).bytes(m.encPayload);
+if (m.encIv != null && Object.hasOwnProperty.call(m, "encIv"))
+w.uint32(18).bytes(m.encIv);
+if (m.conditionalRevealMessageType != null && Object.hasOwnProperty.call(m, "conditionalRevealMessageType"))
+w.uint32(24).int32(m.conditionalRevealMessageType);
+if (m.revealKeyId != null && Object.hasOwnProperty.call(m, "revealKeyId"))
+w.uint32(34).string(m.revealKeyId);
+return w;
+};
+ConditionalRevealMessage.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c, m;
+if (l === undefined)
+c = r.len;
+else {
+c = r.pos + l;
+if (c > r.len)
+throw RangeError("index out of range");
+l = r.len;
+r.len = c;
+}
+m = new $root.proto.Message.ConditionalRevealMessage();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.encPayload = r.bytes();
+break;
+}
+case 2: {
+m.encIv = r.bytes();
+break;
+}
+case 3: {
+m.conditionalRevealMessageType = r.int32();
+break;
+}
+case 4: {
+m.revealKeyId = r.string();
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+if (l !== undefined) {
+if (r.pos !== c)
+throw RangeError("index out of range");
+r.len = l;
+}
+return m;
+};
+ConditionalRevealMessage.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ConditionalRevealMessage)
+return d;
+if (!$util.isObject(d))
+throw TypeError(".proto.Message.ConditionalRevealMessage: object expected");
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ConditionalRevealMessage();
+if (d.encPayload != null) {
+if (typeof d.encPayload === "string")
+$util.base64.decode(d.encPayload, m.encPayload = $util.newBuffer($util.base64.length(d.encPayload)), 0);
+else if (d.encPayload.length >= 0)
+m.encPayload = d.encPayload;
+}
+if (d.encIv != null) {
+if (typeof d.encIv === "string")
+$util.base64.decode(d.encIv, m.encIv = $util.newBuffer($util.base64.length(d.encIv)), 0);
+else if (d.encIv.length >= 0)
+m.encIv = d.encIv;
+}
+switch (d.conditionalRevealMessageType) {
+default:
+if (typeof d.conditionalRevealMessageType === "number") {
+m.conditionalRevealMessageType = d.conditionalRevealMessageType;
+break;
+}
+break;
+case "UNKNOWN":
+case 0:
+m.conditionalRevealMessageType = 0;
+break;
+case "SCHEDULED_MESSAGE":
+case 1:
+m.conditionalRevealMessageType = 1;
+break;
+}
+if (d.revealKeyId != null) {
+m.revealKeyId = String(d.revealKeyId);
+}
+return m;
+};
+ConditionalRevealMessage.toObject = function toObject(m, o, q) {
+if (!o)
+o = {};
+if (q === undefined)
+q = 0;
+if (q > $util.recursionLimit)
+throw Error("max depth exceeded");
+var d = {};
+if (m.encPayload != null && Object.hasOwnProperty.call(m, "encPayload")) {
+d.encPayload = o.bytes === String ? $util.base64.encode(m.encPayload, 0, m.encPayload.length) : o.bytes === Array ? Array.prototype.slice.call(m.encPayload) : m.encPayload;
+if (o.oneofs)
+d._encPayload = "encPayload";
+}
+if (m.encIv != null && Object.hasOwnProperty.call(m, "encIv")) {
+d.encIv = o.bytes === String ? $util.base64.encode(m.encIv, 0, m.encIv.length) : o.bytes === Array ? Array.prototype.slice.call(m.encIv) : m.encIv;
+if (o.oneofs)
+d._encIv = "encIv";
+}
+if (m.conditionalRevealMessageType != null && Object.hasOwnProperty.call(m, "conditionalRevealMessageType")) {
+d.conditionalRevealMessageType = o.enums === String ? $root.proto.Message.ConditionalRevealMessage.ConditionalRevealMessageType[m.conditionalRevealMessageType] === undefined ? m.conditionalRevealMessageType : $root.proto.Message.ConditionalRevealMessage.ConditionalRevealMessageType[m.conditionalRevealMessageType] : m.conditionalRevealMessageType;
+if (o.oneofs)
+d._conditionalRevealMessageType = "conditionalRevealMessageType";
+}
+if (m.revealKeyId != null && Object.hasOwnProperty.call(m, "revealKeyId")) {
+d.revealKeyId = m.revealKeyId;
+if (o.oneofs)
+d._revealKeyId = "revealKeyId";
+}
+return d;
+};
+ConditionalRevealMessage.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ConditionalRevealMessage.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ConditionalRevealMessage";
+};
+ConditionalRevealMessage.ConditionalRevealMessageType = (function() {
+const valuesById = {}, values = Object.create(valuesById);
+values[valuesById[0] = "UNKNOWN"] = 0;
+values[valuesById[1] = "SCHEDULED_MESSAGE"] = 1;
+return values;
+})();
+return ConditionalRevealMessage;
 })();
 Message.ContactMessage = (function() {
 function ContactMessage(p) {
@@ -53688,6 +53898,10 @@ case "GROUP_MEMBER_LABEL_CHANGE":
 case 30:
 m.type = 30;
 break;
+case "MESSAGE_UNSCHEDULE":
+case 32:
+m.type = 32;
+break;
 }
 if (d.ephemeralExpiration != null) {
 m.ephemeralExpiration = d.ephemeralExpiration >>> 0;
@@ -53977,6 +54191,7 @@ values[valuesById[27] = "LIMIT_SHARING"] = 27;
 values[valuesById[28] = "AI_PSI_METADATA"] = 28;
 values[valuesById[29] = "AI_QUERY_FANOUT"] = 29;
 values[valuesById[30] = "GROUP_MEMBER_LABEL_CHANGE"] = 30;
+values[valuesById[32] = "MESSAGE_UNSCHEDULE"] = 32;
 return values;
 })();
 return ProtocolMessage;

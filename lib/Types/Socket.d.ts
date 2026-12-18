@@ -94,6 +94,8 @@ export type SocketConfig = {
     callOfferCache?: CacheStore;
     /** cache to track placeholder resends */
     placeholderResendCache?: CacheStore;
+    /** Cache persistente opcional para agendamentos (get, set, del). */
+    scheduledMessageCache?: CacheStore;
     /** width for link preview images */
     linkPreviewImageThumbnailWidth: number;
     /** Should StoneWPP ask the phone for full history, will be received async */

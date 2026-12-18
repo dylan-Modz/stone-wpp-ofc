@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.3-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.3 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.4-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.4 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -37,6 +37,78 @@
 </div>
 
 ---
+
+## Stone WPP 1.1.4 — Mensagens e autenticação
+
+- Pacotes nativos de 1 a 60 figurinhas, com capa, autor, emojis e descrição.
+- Agendamento nativo de texto, imagem ou vídeo; recebimento e cancelamento pelo protocolo.
+- Gerenciamento de username, disponibilidade, chave de acesso e busca por LID.
+- Autenticação persistente em SQLite nativo (Node.js com `node:sqlite`).
+- `replyButtons` usa Native Flow, sem remover os formatos interativos anteriores.
+
+### Mensagens — figurinhas e agendamentos
+
+```js
+await stone.sendMessage(jid, {
+  stickerPack: {
+    name: 'Meu pacote',
+    publisher: 'Meu bot',
+    cover: { url: './capa.png' },
+    stickers: [{ data: { url: './figurinha.webp' }, emojis: ['😺'] }]
+  }
+})
+
+const agendada = await stone.sendMessage(jid, { text: 'Bom dia!' }, {
+  scheduledTimestamp: new Date(Date.now() + 60 * 60 * 1000)
+})
+if (agendada) await stone.unscheduleMessage(jid, agendada.key)
+```
+
+Pacotes aceitam até 60 arquivos WebP de até 1 MB cada (3 emojis por figurinha);
+outros formatos exigem um processador compatível. Agendamentos dependem do
+suporte da conta e do servidor, não usam temporizadores no bot. Forneça
+`scheduledMessageCache` persistente (get/set/del, por sessão) para manter os
+registros de agendamentos através de reinicializações.
+
+### Conta e perfil — username
+
+```js
+const perfil = await stone.getUsername()
+const disponibilidade = await stone.checkUsernameAvailability('meu_usuario')
+const contato = await stone.resolveUsername('outro_usuario')
+```
+
+`setUsername`, `removeUsername`, `setUsernameKey`, `removeUsernameKey` e
+`fetchUsernames` também estão disponíveis. A consulta respeita a chave
+quando exigida; não deduz números telefônicos.
+
+### Autenticação — SQLite
+
+```js
+import createStone, { useSqliteAuthState } from '@stone-wpp/ofc'
+const { state, saveCreds, close } = await useSqliteAuthState('./session.db')
+const stone = createStone({ auth: state })
+stone.ev.on('creds.update', saveCreds)
+// Após encerrar o socket e concluir as gravações, use await close().
+```
+
+Requer Node.js 22.13+ com `node:sqlite` disponível. Use um banco por sessão,
+não compartilhado por conexões simultâneas. Não converte automaticamente
+uma pasta de autenticação antiga.
+
+### Botões interativos — respostas rápidas
+
+```js
+await stone.sendMessage(jid, {
+  replyButtons: {
+    text: 'Selecione uma opção',
+    buttons: [{ id: 'confirmar', text: 'Confirmar' }]
+  }
+})
+```
+
+O suporte de cada cliente/conta depende do WhatsApp. Teste em aparelhos reais
+antes de ativar recursos novos em produção.
 
 ## Stone WPP 1.1.3 — Exclusão de status de grupo
 

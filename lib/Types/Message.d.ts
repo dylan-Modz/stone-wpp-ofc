@@ -243,7 +243,10 @@ export type GroupInviteInfo = {
 export type WASendableProduct = Omit<proto.Message.ProductMessage.IProductSnapshot, 'productImage'> & {
     productImage: WAMediaUpload;
 };
-export type AnyRegularMessageContent = ButtonsMessageContent | InteractiveMessageContent | (({
+export type StickerPackSticker = { data: WAMediaUpload; emojis?: string[]; accessibilityLabel?: string };
+export type StickerPackOptions = { name: string; publisher: string; cover: WAMediaUpload; stickers: StickerPackSticker[]; description?: string; packId?: string };
+export type ReplyButtonsOptions = { text: string; footer?: string; header?: Pick<InteractiveButtonOptions,'title'|'image'|'video'|'document'|'mimetype'|'fileName'>; buttons: ({id:string;text:string}|proto.Message.ButtonsMessage.IButton)[] };
+export type AnyRegularMessageContent = ({ replyButtons: ReplyButtonsOptions } & Mentionable & Contextable) | { stickerPack: StickerPackOptions } | ButtonsMessageContent | InteractiveMessageContent | (({
     text: string;
     linkPreview?: WAUrlInfo | null;
 } & Mentionable & Contextable & Editable) | AnyMediaMessageContent | {
@@ -320,6 +323,8 @@ export type MessageRelayOptions = MinimalRelayOptions & {
     statusJidList?: string[];
 };
 export type MiscMessageGenerationOptions = MinimalRelayOptions & {
+    /** Agendamento nativo: Date ou Unix seconds, somente texto, imagem ou vídeo. */
+    scheduledTimestamp?: Date | number;
     /** optional, if you want to manually set the timestamp of the message */
     timestamp?: Date;
     /** the message you want to quote */

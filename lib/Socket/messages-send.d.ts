@@ -35,6 +35,7 @@ export declare const makeMessagesSocket: (config: SocketConfig) => {
     updateMediaMessage: (message: WAMessage) => Promise<WAMessage>;
     /** Solicita a exclusão de um status no grupo; exige chave original e permissão de administrador para publicações alheias. */
     deleteGroupStatus: (jid: string, key: WAMessageKey) => Promise<string>;
+    unscheduleMessage: (jid: string, key: import("../index.js").WAMessageKey) => Promise<void>;
     sendMessage: (jid: string, content: AnyMessageContent, options?: MiscMessageGenerationOptions) => Promise<WAMessage | undefined>;
     /** Experimental: requires server-side channel eligibility. */
     sendNewsletterStatus: import('./newsletter-status.js').SendNewsletterStatus;

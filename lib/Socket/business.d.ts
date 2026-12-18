@@ -54,6 +54,7 @@ export declare const makeBusinessSocket: (config: SocketConfig) => {
     updateMediaMessage: (message: import("../index.js").WAMessage) => Promise<import("../index.js").WAMessage>;
     /** Solicita a exclusão de um status no grupo; exige chave original e permissão de administrador para publicações alheias. */
     deleteGroupStatus: (jid: string, key: import("../index.js").WAMessageKey) => Promise<string>;
+    unscheduleMessage: (jid: string, key: import("../index.js").WAMessageKey) => Promise<void>;
     sendMessage: (jid: string, content: import("../index.js").AnyMessageContent, options?: import("../index.js").MiscMessageGenerationOptions) => Promise<import("../index.js").WAMessage | undefined>;
     newsletterCreate: (name: string, description?: string) => Promise<import("../index.js").NewsletterMetadata>;
     newsletterUpdate: (jid: string, updates: import("../index.js").NewsletterUpdate) => Promise<unknown>;

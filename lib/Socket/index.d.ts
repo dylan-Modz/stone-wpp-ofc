@@ -96,6 +96,7 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     updateMediaMessage: (message: import("../index.js").WAMessage) => Promise<import("../index.js").WAMessage>;
     /** Solicita a exclusão de um status no grupo; exige chave original e permissão de administrador para publicações alheias. */
     deleteGroupStatus: (jid: string, key: import("../index.js").WAMessageKey) => Promise<string>;
+    unscheduleMessage: (jid: string, key: import("../index.js").WAMessageKey) => Promise<void>;
     sendMessage: (jid: string, content: import("../index.js").AnyMessageContent, options?: import("../index.js").MiscMessageGenerationOptions) => Promise<import("../index.js").WAMessage | undefined>;
     /** Experimental: requires server-side channel eligibility. */
     sendNewsletterStatus: import('./newsletter-status.js').SendNewsletterStatus;
@@ -261,5 +262,5 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     }[] | undefined>;
     fetchAccountReachoutTimelock: () => Promise<import("../index.js").ReachoutTimelockState>;
     fetchNewChatMessageCap: () => Promise<import("../index.js").NewChatMessageCapInfo>;
-} & import('./stone-sync-queries.js').StoneSyncQueryMethods & import('./stone-message-actions.js').StoneMessageActions & import('./stone-account-queries.js').StoneAccountQueryMethods & import('./stone-group-queries.js').StoneGroupQueryMethods & import('./stone-channel-queries.js').StoneChannelQueryMethods & import('./stone-features.js').StoneAdditionalMethods & import('./group-protection.js').GroupProtectionMethods & { calls: import('./stone-calls.js').StoneCalls };
+} & import('./stone-sync-queries.js').StoneSyncQueryMethods & import('./stone-message-actions.js').StoneMessageActions & import('./stone-account-queries.js').StoneAccountQueryMethods & import('./stone-group-queries.js').StoneGroupQueryMethods & import('./stone-channel-queries.js').StoneChannelQueryMethods & import('./stone-usernames.js').StoneUsernameMethods & import('./stone-features.js').StoneAdditionalMethods & import('./group-protection.js').GroupProtectionMethods & { calls: import('./stone-calls.js').StoneCalls };
 export default makeWASocket;

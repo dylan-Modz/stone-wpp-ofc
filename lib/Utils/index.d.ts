@@ -20,3 +20,5 @@ export * from './companion-reg-client-utils.js';
 export * from './identity-change-handler.js';
 export * from './stanza-ack.js';
 //# sourceMappingURL=index.d.ts.map
+export * from "./use-sqlite-auth-state.js";
+export * from "./sticker-pack.js";

@@ -5246,6 +5246,7 @@ export namespace proto {
         bcallMessage?: (proto.Message.IBCallMessage|null);
         lottieStickerMessage?: (proto.Message.IFutureProofMessage|null);
         audioStickerMessage?: (proto.Message.IFutureProofMessage|null);
+        conditionalRevealMessage?: (proto.Message.IConditionalRevealMessage|null);
         eventMessage?: (proto.Message.IEventMessage|null);
         encEventResponseMessage?: (proto.Message.IEncEventResponseMessage|null);
         commentMessage?: (proto.Message.ICommentMessage|null);
@@ -5346,6 +5347,7 @@ export namespace proto {
         public bcallMessage?: (proto.Message.IBCallMessage|null);
         public lottieStickerMessage?: (proto.Message.IFutureProofMessage|null);
         public audioStickerMessage?: (proto.Message.IFutureProofMessage|null);
+        public conditionalRevealMessage?: (proto.Message.IConditionalRevealMessage|null);
         public eventMessage?: (proto.Message.IEventMessage|null);
         public encEventResponseMessage?: (proto.Message.IEncEventResponseMessage|null);
         public commentMessage?: (proto.Message.ICommentMessage|null);
@@ -5954,6 +5956,40 @@ export namespace proto {
             public static toObject(m: proto.Message.CommentMessage, o?: $protobuf.IConversionOptions): { [k: string]: any };
             public toJSON(): { [k: string]: any };
             public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        interface IConditionalRevealMessage {
+            encPayload?: (Uint8Array|null);
+            encIv?: (Uint8Array|null);
+            conditionalRevealMessageType?: (proto.Message.ConditionalRevealMessage.ConditionalRevealMessageType|null);
+            revealKeyId?: (string|null);
+        }
+
+        class ConditionalRevealMessage implements IConditionalRevealMessage {
+            constructor(p?: proto.Message.IConditionalRevealMessage);
+            public encPayload?: (Uint8Array|null);
+            public encIv?: (Uint8Array|null);
+            public conditionalRevealMessageType?: (proto.Message.ConditionalRevealMessage.ConditionalRevealMessageType|null);
+            public revealKeyId?: (string|null);
+            public _encPayload?: "encPayload";
+            public _encIv?: "encIv";
+            public _conditionalRevealMessageType?: "conditionalRevealMessageType";
+            public _revealKeyId?: "revealKeyId";
+            public static create(properties?: proto.Message.IConditionalRevealMessage): proto.Message.ConditionalRevealMessage;
+            public static encode(m: proto.Message.IConditionalRevealMessage, w?: $protobuf.Writer): $protobuf.Writer;
+            public static decode(r: ($protobuf.Reader|Uint8Array), l?: number): proto.Message.ConditionalRevealMessage;
+            public static fromObject(d: { [k: string]: any }): proto.Message.ConditionalRevealMessage;
+            public static toObject(m: proto.Message.ConditionalRevealMessage, o?: $protobuf.IConversionOptions): { [k: string]: any };
+            public toJSON(): { [k: string]: any };
+            public static getTypeUrl(typeUrlPrefix?: string): string;
+        }
+
+        namespace ConditionalRevealMessage {
+
+            enum ConditionalRevealMessageType {
+                UNKNOWN = 0,
+                SCHEDULED_MESSAGE = 1
+            }
         }
 
         interface IContactMessage {
@@ -8645,7 +8681,8 @@ export namespace proto {
                 LIMIT_SHARING = 27,
                 AI_PSI_METADATA = 28,
                 AI_QUERY_FANOUT = 29,
-                GROUP_MEMBER_LABEL_CHANGE = 30
+                GROUP_MEMBER_LABEL_CHANGE = 30,
+                MESSAGE_UNSCHEDULE = 32
             }
         }
 

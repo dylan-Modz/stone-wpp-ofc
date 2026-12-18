@@ -69,10 +69,11 @@ export declare const getHttpStream: (url: string | URL, options?: RequestInit & 
 }) => Promise<Readable>;
 type EncryptedStreamOptions = {
     saveOriginalFileIfRequired?: boolean;
+    mediaKey?: Buffer;
     logger?: ILogger;
     opts?: RequestInit;
 };
-export declare const encryptedStream: (media: WAMediaUpload, mediaType: MediaType, { logger, saveOriginalFileIfRequired, opts }?: EncryptedStreamOptions) => Promise<{
+export declare const encryptedStream: (media: WAMediaUpload, mediaType: MediaType, { logger, saveOriginalFileIfRequired, opts, mediaKey }?: EncryptedStreamOptions) => Promise<{
     mediaKey: Buffer<ArrayBufferLike>;
     originalFilePath: string | undefined;
     encFilePath: string;
@@ -133,3 +134,5 @@ export declare const decryptMediaRetryData: ({ ciphertext, iv }: {
 export declare const getStatusCodeForMediaRetry: (code: number) => 200 | 412 | 404 | 418;
 export {};
 //# sourceMappingURL=messages-media.d.ts.map
+export declare const isAnimatedWebp: (buffer: Buffer) => boolean;
+export declare const getImageProcessingLibrary: () => Promise<{sharp: any} | {jimp: any}>;
