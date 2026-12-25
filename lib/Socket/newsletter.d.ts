@@ -54,6 +54,9 @@ export declare const makeNewsletterSocket: (config: SocketConfig) => {
     groupSettingUpdate: (jid: string, setting: "announcement" | "not_announcement" | "locked" | "unlocked") => Promise<void>;
     groupMemberAddMode: (jid: string, mode: "admin_add" | "all_member_add") => Promise<void>;
     groupJoinApprovalMode: (jid: string, mode: "on" | "off") => Promise<void>;
+    groupAllowAdminReports: (jid: string, allow: boolean) => Promise<void>;
+    groupFetchAdminReports: (jid: string) => Promise<import("../Types/GroupMetadata.js").GroupAdminReport[]>;
+    groupReportMessageToAdmins: (jid: string, messageId: string) => Promise<void>;
     groupFetchAllParticipating: () => Promise<{
         [_: string]: import("../index.js").GroupMetadata;
     }>;

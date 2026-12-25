@@ -22,3 +22,4 @@ export * from './stanza-ack.js';
 //# sourceMappingURL=index.d.ts.map
 export * from "./use-sqlite-auth-state.js";
 export * from "./sticker-pack.js";
+export * from "./animated-sticker.js";

@@ -206,6 +206,9 @@ export type InteractiveButtonOptions = {
     buttons?: InteractiveButtonItem[];
     interactiveButtons?: InteractiveButtonItem[];
     messageParamsJson?: string;
+    messageVersion?: number;
+    /** Oferta nativa; a exibição do cartão depende do cliente. */
+    limitedTimeOffer?: { text: string; copyCode?: string; url?: string; expirationTime?: number | Date };
     contextInfo?: proto.IContextInfo;
     mentions?: string[];
     mentionAll?: boolean;

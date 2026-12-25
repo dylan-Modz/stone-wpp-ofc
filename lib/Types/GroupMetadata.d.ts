@@ -37,6 +37,10 @@ export interface GroupMetadata {
     restrict?: boolean;
     /** is set when the group only allows admins to write messages */
     announce?: boolean;
+    /** Suspenso pelo WhatsApp, conforme metadados e notificações do servidor. */
+    suspended?: boolean;
+    /** Membros podem denunciar mensagens aos administradores. */
+    allowAdminReports?: boolean;
     /** is set when the group also allows members to add participants */
     memberAddMode?: boolean;
     /** Request approval to join the group */
@@ -54,6 +58,10 @@ export interface GroupMetadata {
     author?: string;
     authorPn?: string;
     authorUsername?: string;
+}
+export interface GroupAdminReport {
+    messageId: string;
+    reporters: { jid: string; timestamp: number }[];
 }
 export interface WAGroupCreateResponse {
     status: number;

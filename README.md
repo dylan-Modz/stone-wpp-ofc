@@ -18,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.4-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.4 do código no GitHub"></a>
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.5-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.5 do código no GitHub"></a>
 <img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
 <img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
 
@@ -37,6 +37,99 @@
 </div>
 
 ---
+
+## Stone WPP 1.1.5 — Figurinhas, ofertas, grupos e proteção de mídia
+
+- Conversão local de vídeo/GIF para WebP animado de até 60 segundos, em 512 × 512, com compressão adaptativa e limite de bytes.
+- Oferta Native Flow com código copiável, link e validade; botão para solicitar o compartilhamento voluntário da localização.
+- Metadados e eventos de suspensão de grupos; operações de denúncias destinadas aos administradores.
+- Limite de descompactação de histórico (256 MiB por trecho), logs de sincronização sem payloads secretos e restrição de formatos/protocolos usados pelo FFmpeg.
+- Nenhuma mudança na conexão, APIs anteriores, pacotes de figurinhas, autenticação ou motor VoIP.
+
+### Figurinhas animadas
+
+```js
+import { createAnimatedSticker } from '@stone-wpp/ofc'
+
+const result = await createAnimatedSticker('./video.mp4', {
+  maxDurationSeconds: 60,
+  maxBytes: 500 * 1024
+})
+
+console.log(result.durationMs, result.bytes, result.frames)
+
+await stone.sendMessage(jid, {
+  sticker: result.sticker,
+  mimetype: result.mimetype,
+  isAnimated: result.isAnimated,
+  width: result.width,
+  height: result.height
+})
+```
+
+A função aceita Buffer, Uint8Array ou um caminho de arquivo local de até 64 MiB.
+Requer FFmpeg com `libwebp_anim` no PATH ou `ffmpegPath` explícito. Sem alterar
+a API de envio anterior, prepara a mídia com até 60 s, tenta reduzir qualidade e
+quadros para alcançar o limite de bytes, e rejeita o arquivo se não couber sem
+encurtar a animação. Use `maxDurationSeconds: 10` se precisar do limite convencional.
+`inspectAnimatedSticker(buffer)` lê dimensões, duração, quadros, loop e bytes do
+WebP. Duração medida no arquivo não equivale à garantia de reprodução, salvamento
+ou encaminhamento por todos os clientes do WhatsApp. A reprodução de 60 s ainda
+deve ser confirmada em aparelhos reais.
+
+### Oferta e localização
+
+```js
+await stone.sendMessage(jid, {
+  interactive: {
+    text: 'Confira a nossa promoção.',
+    limitedTimeOffer: {
+      text: 'Oferta exclusiva',
+      copyCode: 'MEU-CUPOM',
+      expirationTime: new Date(Date.now() + 24 * 60 * 60 * 1000)
+    }
+  }
+})
+
+await stone.sendMessage(jid, {
+  interactive: {
+    text: 'Compartilhe sua localização, se desejar.',
+    buttons: [{ type: 'send_location', text: 'Enviar localização' }]
+  }
+})
+```
+
+A oferta aceita código ou URL HTTP(S); a validade é um timestamp em
+milissegundos ou Date. O cartão usa o formato Native Flow e inclui código ou
+link no corpo como alternativa. O botão de localização não gera coordenadas
+nem acessa o dispositivo: o destinatário decide se vai compartilhá-las.
+Exibição e permissões dependem do cliente e da conta do WhatsApp.
+
+### Administração de grupos
+
+```js
+const group = await stone.groupMetadata(groupJid)
+console.log(group.suspended, group.allowAdminReports)
+
+stone.ev.on('groups.update', updates => {
+  for (const update of updates) {
+    if (update.suspended !== undefined) console.log(update.id, update.suspended)
+  }
+})
+
+await stone.groupAllowAdminReports(groupJid, true)
+const reports = await stone.groupFetchAdminReports(groupJid)
+await stone.groupReportMessageToAdmins(groupJid, messageKey.id)
+```
+
+As operações usam consultas ao servidor; permissões e respostas dependem do
+WhatsApp. Denúncia é enviada aos administradores do grupo, não ao WhatsApp.
+Os métodos não simulam sucesso quando a consulta é rejeitada.
+
+**Testes locais:** `npm run test:upgrade` (requer FFmpeg com libwebp_anim).
+Os testes cobrem geração de WebP real, limites, proteção de histórico,
+serialização de ofertas/localização e nós de moderação com transporte simulado.
+Não substituem os testes em sessão conectada.
 
 ## Stone WPP 1.1.4 — Mensagens e autenticação
 
@@ -369,3 +462,4 @@ await stone.sendBloksWidget(jid, { component: 'Column', children: [
 ```
 
 A renderização e a entrega de eventos dependem do cliente receptor. O método não realiza ações de seguir canais automaticamente.
+
