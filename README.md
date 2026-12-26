@@ -465,26 +465,59 @@ A renderização e a entrega de eventos dependem do cliente receptor. O método 
 
 
 
-## Temas compartilhados — integração para validação
+## 🎨 Temas do WhatsApp
 
-Esta branch contém a implementação do protocolo nativo de tema compartilhado.
-Não é uma confirmação de disponibilidade em todos os dispositivos: o
-WhatsApp libera o recurso gradualmente e o ACK confirma apenas o transporte.
-Teste primeiro em uma conversa e em um grupo próprios. A Stone exige que a
-conta conectada seja administradora para alterar o tema de um grupo.
+A Stone WPP oferece suporte à alteração nativa de temas compartilhados do WhatsApp, com personalização das cores de fundo e das mensagens. A aplicação de temas azul e vermelho já foi confirmada no WhatsApp real, em grupo, por meio da integração com o TK Sticker.
+
+### Aplicar tema
 
 ```js
 await stone.setChatTheme(jid, {
-  colorScheme: 'Pink',
-  wallpaper: { type: 'solid', light: '#FCE4EC', dark: '#4B2032', doodle: true }
+  colorScheme: 'Royal-Blue',
+  wallpaper: {
+    type: 'solid',
+    light: '#DCEBFC',
+    dark: '#162C51',
+    doodle: true
+  }
 })
+```
+
+### Restaurar tema padrão
+
+```js
 await stone.clearChatTheme(jid)
 ```
 
-Use o JID de uma conversa privada ou grupo. O fundo é uma cor nativa, não
-uma imagem enviada como mensagem. As cores acima são exemplos, não capturas
-do catálogo visual do WhatsApp. O tema padrão pode variar conforme o aparelho.
+### Esquemas de cores disponíveis na biblioteca
 
-Referência técnica dos campos: protocolo público waE2E, revisão 6986d8707c02;
-utilização do envelope media / chat_theme documentada nas implementações públicas.
-Teste local: `npm run test:themes`. A aplicação em Android/iOS ainda não foi validada.
+| Identificador | Cor |
+| --- | --- |
+| `Royal-Blue` | Azul royal |
+| `Pearl-Indigo` | Índigo perolado |
+| `Dark-Cerulean` | Azul cerúleo escuro |
+| `Tyrian-Purple` | Roxo |
+| `Dune-Mono` | Areia |
+| `Sunset-Orange` | Laranja |
+| `Charcoal-Green` | Verde carvão |
+| `Merino-Teal` | Turquesa |
+| `Persian-Plum` | Ameixa |
+| `Brown` | Marrom |
+| `Cream` | Creme |
+| `Emerald` | Esmeralda |
+| `Lemon` | Limão |
+| `Lime` | Verde-lima |
+| `Pink` | Rosa |
+| `Red` | Vermelho |
+| `Sunrise-Orange` | Laranja amanhecer |
+| `Warm-Yellow` | Amarelo |
+| `Default` | Padrão |
+| `WhatsApp-Green` | Verde WhatsApp |
+
+Use o JID de uma conversa privada ou de um grupo. Para grupos, o número conectado precisa ser administrador. O fundo utiliza cores nativas, não imagens enviadas como mensagem. A apresentação e a disponibilidade de cada esquema podem variar conforme a versão do WhatsApp.
+
+O retorno `serverAcknowledged` confirma a entrega ao servidor; não confirma a apresentação visual em todos os aparelhos. Os demais esquemas e clientes ainda não foram todos verificados em dispositivos reais.
+
+Implementação: [`lib/Socket/themes.js`](lib/Socket/themes.js).
+
+Testes: `npm run test:themes`.
