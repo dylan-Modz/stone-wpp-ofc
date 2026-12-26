@@ -53482,11 +53482,839 @@ return ProductSnapshot;
 })();
 return ProductMessage;
 })();
+Message.ChatDefaultWallpaper = (function() {
+function ChatDefaultWallpaper(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ChatDefaultWallpaper.prototype.isDoodleEnabled = null;
+let $oneOfFields;
+Object.defineProperty(ChatDefaultWallpaper.prototype, "_isDoodleEnabled", {
+get: $util.oneOfGetter($oneOfFields = ["isDoodleEnabled"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ChatDefaultWallpaper.create = function create(properties) {
+return new ChatDefaultWallpaper(properties);
+};
+ChatDefaultWallpaper.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.isDoodleEnabled != null && Object.hasOwnProperty.call(m, "isDoodleEnabled"))
+w.uint32(8).bool(m.isDoodleEnabled);
+return w;
+};
+ChatDefaultWallpaper.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ChatDefaultWallpaper();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.isDoodleEnabled = r.bool();
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+return m;
+};
+ChatDefaultWallpaper.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ChatDefaultWallpaper)
+return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ChatDefaultWallpaper();
+if (d.isDoodleEnabled != null) {
+m.isDoodleEnabled = Boolean(d.isDoodleEnabled);
+}
+return m;
+};
+ChatDefaultWallpaper.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.isDoodleEnabled != null && m.hasOwnProperty("isDoodleEnabled")) {
+d.isDoodleEnabled = m.isDoodleEnabled;
+if (o.oneofs)
+d._isDoodleEnabled = "isDoodleEnabled";
+}
+return d;
+};
+ChatDefaultWallpaper.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ChatDefaultWallpaper.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ChatDefaultWallpaper";
+};
+return ChatDefaultWallpaper;
+})();
+Message.ChatSolidColorWallpaper = (function() {
+function ChatSolidColorWallpaper(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ChatSolidColorWallpaper.prototype.backgroundLightArgb = null;
+ChatSolidColorWallpaper.prototype.backgroundDarkArgb = null;
+ChatSolidColorWallpaper.prototype.isDoodleEnabled = null;
+ChatSolidColorWallpaper.prototype.doodleLightArgb = null;
+ChatSolidColorWallpaper.prototype.doodleDarkArgb = null;
+let $oneOfFields;
+Object.defineProperty(ChatSolidColorWallpaper.prototype, "_backgroundLightArgb", {
+get: $util.oneOfGetter($oneOfFields = ["backgroundLightArgb"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatSolidColorWallpaper.prototype, "_backgroundDarkArgb", {
+get: $util.oneOfGetter($oneOfFields = ["backgroundDarkArgb"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatSolidColorWallpaper.prototype, "_isDoodleEnabled", {
+get: $util.oneOfGetter($oneOfFields = ["isDoodleEnabled"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatSolidColorWallpaper.prototype, "_doodleLightArgb", {
+get: $util.oneOfGetter($oneOfFields = ["doodleLightArgb"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatSolidColorWallpaper.prototype, "_doodleDarkArgb", {
+get: $util.oneOfGetter($oneOfFields = ["doodleDarkArgb"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ChatSolidColorWallpaper.create = function create(properties) {
+return new ChatSolidColorWallpaper(properties);
+};
+ChatSolidColorWallpaper.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.backgroundLightArgb != null && Object.hasOwnProperty.call(m, "backgroundLightArgb"))
+w.uint32(13).fixed32(m.backgroundLightArgb);
+if (m.backgroundDarkArgb != null && Object.hasOwnProperty.call(m, "backgroundDarkArgb"))
+w.uint32(21).fixed32(m.backgroundDarkArgb);
+if (m.isDoodleEnabled != null && Object.hasOwnProperty.call(m, "isDoodleEnabled"))
+w.uint32(24).bool(m.isDoodleEnabled);
+if (m.doodleLightArgb != null && Object.hasOwnProperty.call(m, "doodleLightArgb"))
+w.uint32(37).fixed32(m.doodleLightArgb);
+if (m.doodleDarkArgb != null && Object.hasOwnProperty.call(m, "doodleDarkArgb"))
+w.uint32(45).fixed32(m.doodleDarkArgb);
+return w;
+};
+ChatSolidColorWallpaper.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ChatSolidColorWallpaper();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.backgroundLightArgb = r.fixed32();
+break;
+}
+case 2: {
+m.backgroundDarkArgb = r.fixed32();
+break;
+}
+case 3: {
+m.isDoodleEnabled = r.bool();
+break;
+}
+case 4: {
+m.doodleLightArgb = r.fixed32();
+break;
+}
+case 5: {
+m.doodleDarkArgb = r.fixed32();
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+return m;
+};
+ChatSolidColorWallpaper.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ChatSolidColorWallpaper)
+return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ChatSolidColorWallpaper();
+if (d.backgroundLightArgb != null) {
+m.backgroundLightArgb = d.backgroundLightArgb >>> 0;
+}
+if (d.backgroundDarkArgb != null) {
+m.backgroundDarkArgb = d.backgroundDarkArgb >>> 0;
+}
+if (d.isDoodleEnabled != null) {
+m.isDoodleEnabled = Boolean(d.isDoodleEnabled);
+}
+if (d.doodleLightArgb != null) {
+m.doodleLightArgb = d.doodleLightArgb >>> 0;
+}
+if (d.doodleDarkArgb != null) {
+m.doodleDarkArgb = d.doodleDarkArgb >>> 0;
+}
+return m;
+};
+ChatSolidColorWallpaper.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.backgroundLightArgb != null && m.hasOwnProperty("backgroundLightArgb")) {
+d.backgroundLightArgb = m.backgroundLightArgb;
+if (o.oneofs)
+d._backgroundLightArgb = "backgroundLightArgb";
+}
+if (m.backgroundDarkArgb != null && m.hasOwnProperty("backgroundDarkArgb")) {
+d.backgroundDarkArgb = m.backgroundDarkArgb;
+if (o.oneofs)
+d._backgroundDarkArgb = "backgroundDarkArgb";
+}
+if (m.isDoodleEnabled != null && m.hasOwnProperty("isDoodleEnabled")) {
+d.isDoodleEnabled = m.isDoodleEnabled;
+if (o.oneofs)
+d._isDoodleEnabled = "isDoodleEnabled";
+}
+if (m.doodleLightArgb != null && m.hasOwnProperty("doodleLightArgb")) {
+d.doodleLightArgb = m.doodleLightArgb;
+if (o.oneofs)
+d._doodleLightArgb = "doodleLightArgb";
+}
+if (m.doodleDarkArgb != null && m.hasOwnProperty("doodleDarkArgb")) {
+d.doodleDarkArgb = m.doodleDarkArgb;
+if (o.oneofs)
+d._doodleDarkArgb = "doodleDarkArgb";
+}
+return d;
+};
+ChatSolidColorWallpaper.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ChatSolidColorWallpaper.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ChatSolidColorWallpaper";
+};
+return ChatSolidColorWallpaper;
+})();
+Message.ChatStockImageWallpaper = (function() {
+function ChatStockImageWallpaper(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ChatStockImageWallpaper.prototype.stockImageId = null;
+ChatStockImageWallpaper.prototype.dimLevel = null;
+let $oneOfFields;
+Object.defineProperty(ChatStockImageWallpaper.prototype, "_stockImageId", {
+get: $util.oneOfGetter($oneOfFields = ["stockImageId"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatStockImageWallpaper.prototype, "_dimLevel", {
+get: $util.oneOfGetter($oneOfFields = ["dimLevel"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ChatStockImageWallpaper.create = function create(properties) {
+return new ChatStockImageWallpaper(properties);
+};
+ChatStockImageWallpaper.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.stockImageId != null && Object.hasOwnProperty.call(m, "stockImageId"))
+w.uint32(10).string(m.stockImageId);
+if (m.dimLevel != null && Object.hasOwnProperty.call(m, "dimLevel"))
+w.uint32(21).float(m.dimLevel);
+return w;
+};
+ChatStockImageWallpaper.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ChatStockImageWallpaper();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.stockImageId = r.string();
+break;
+}
+case 2: {
+m.dimLevel = r.float();
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+return m;
+};
+ChatStockImageWallpaper.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ChatStockImageWallpaper)
+return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ChatStockImageWallpaper();
+if (d.stockImageId != null) {
+m.stockImageId = String(d.stockImageId);
+}
+if (d.dimLevel != null) {
+m.dimLevel = Number(d.dimLevel);
+}
+return m;
+};
+ChatStockImageWallpaper.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.stockImageId != null && m.hasOwnProperty("stockImageId")) {
+d.stockImageId = m.stockImageId;
+if (o.oneofs)
+d._stockImageId = "stockImageId";
+}
+if (m.dimLevel != null && m.hasOwnProperty("dimLevel")) {
+d.dimLevel = o.json && !isFinite(m.dimLevel) ? String(m.dimLevel) : m.dimLevel;
+if (o.oneofs)
+d._dimLevel = "dimLevel";
+}
+return d;
+};
+ChatStockImageWallpaper.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ChatStockImageWallpaper.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ChatStockImageWallpaper";
+};
+return ChatStockImageWallpaper;
+})();
+Message.ChatCustomImageWallpaper = (function() {
+function ChatCustomImageWallpaper(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ChatCustomImageWallpaper.prototype.directPath = null;
+ChatCustomImageWallpaper.prototype.mediaKey = null;
+ChatCustomImageWallpaper.prototype.fileEncSha256 = null;
+ChatCustomImageWallpaper.prototype.fileSha256 = null;
+ChatCustomImageWallpaper.prototype.dimLevel = null;
+let $oneOfFields;
+Object.defineProperty(ChatCustomImageWallpaper.prototype, "_directPath", {
+get: $util.oneOfGetter($oneOfFields = ["directPath"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatCustomImageWallpaper.prototype, "_mediaKey", {
+get: $util.oneOfGetter($oneOfFields = ["mediaKey"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatCustomImageWallpaper.prototype, "_fileEncSha256", {
+get: $util.oneOfGetter($oneOfFields = ["fileEncSha256"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatCustomImageWallpaper.prototype, "_fileSha256", {
+get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatCustomImageWallpaper.prototype, "_dimLevel", {
+get: $util.oneOfGetter($oneOfFields = ["dimLevel"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ChatCustomImageWallpaper.create = function create(properties) {
+return new ChatCustomImageWallpaper(properties);
+};
+ChatCustomImageWallpaper.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.directPath != null && Object.hasOwnProperty.call(m, "directPath"))
+w.uint32(10).string(m.directPath);
+if (m.mediaKey != null && Object.hasOwnProperty.call(m, "mediaKey"))
+w.uint32(18).bytes(m.mediaKey);
+if (m.fileEncSha256 != null && Object.hasOwnProperty.call(m, "fileEncSha256"))
+w.uint32(26).bytes(m.fileEncSha256);
+if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256"))
+w.uint32(34).bytes(m.fileSha256);
+if (m.dimLevel != null && Object.hasOwnProperty.call(m, "dimLevel"))
+w.uint32(45).float(m.dimLevel);
+return w;
+};
+ChatCustomImageWallpaper.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ChatCustomImageWallpaper();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.directPath = r.string();
+break;
+}
+case 2: {
+m.mediaKey = r.bytes();
+break;
+}
+case 3: {
+m.fileEncSha256 = r.bytes();
+break;
+}
+case 4: {
+m.fileSha256 = r.bytes();
+break;
+}
+case 5: {
+m.dimLevel = r.float();
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+return m;
+};
+ChatCustomImageWallpaper.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ChatCustomImageWallpaper)
+return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ChatCustomImageWallpaper();
+if (d.directPath != null) {
+m.directPath = String(d.directPath);
+}
+if (d.mediaKey != null) {
+if (typeof d.mediaKey === "string")
+$util.base64.decode(d.mediaKey, m.mediaKey = $util.newBuffer($util.base64.length(d.mediaKey)), 0);
+else if (d.mediaKey.length >= 0)
+m.mediaKey = d.mediaKey;
+}
+if (d.fileEncSha256 != null) {
+if (typeof d.fileEncSha256 === "string")
+$util.base64.decode(d.fileEncSha256, m.fileEncSha256 = $util.newBuffer($util.base64.length(d.fileEncSha256)), 0);
+else if (d.fileEncSha256.length >= 0)
+m.fileEncSha256 = d.fileEncSha256;
+}
+if (d.fileSha256 != null) {
+if (typeof d.fileSha256 === "string")
+$util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
+else if (d.fileSha256.length >= 0)
+m.fileSha256 = d.fileSha256;
+}
+if (d.dimLevel != null) {
+m.dimLevel = Number(d.dimLevel);
+}
+return m;
+};
+ChatCustomImageWallpaper.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.directPath != null && m.hasOwnProperty("directPath")) {
+d.directPath = m.directPath;
+if (o.oneofs)
+d._directPath = "directPath";
+}
+if (m.mediaKey != null && m.hasOwnProperty("mediaKey")) {
+d.mediaKey = o.bytes === String ? $util.base64.encode(m.mediaKey, 0, m.mediaKey.length) : o.bytes === Array ? Array.prototype.slice.call(m.mediaKey) : m.mediaKey;
+if (o.oneofs)
+d._mediaKey = "mediaKey";
+}
+if (m.fileEncSha256 != null && m.hasOwnProperty("fileEncSha256")) {
+d.fileEncSha256 = o.bytes === String ? $util.base64.encode(m.fileEncSha256, 0, m.fileEncSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileEncSha256) : m.fileEncSha256;
+if (o.oneofs)
+d._fileEncSha256 = "fileEncSha256";
+}
+if (m.fileSha256 != null && m.hasOwnProperty("fileSha256")) {
+d.fileSha256 = o.bytes === String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
+if (o.oneofs)
+d._fileSha256 = "fileSha256";
+}
+if (m.dimLevel != null && m.hasOwnProperty("dimLevel")) {
+d.dimLevel = o.json && !isFinite(m.dimLevel) ? String(m.dimLevel) : m.dimLevel;
+if (o.oneofs)
+d._dimLevel = "dimLevel";
+}
+return d;
+};
+ChatCustomImageWallpaper.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ChatCustomImageWallpaper.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ChatCustomImageWallpaper";
+};
+return ChatCustomImageWallpaper;
+})();
+Message.ChatAnimatedWallpaper = (function() {
+function ChatAnimatedWallpaper(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ChatAnimatedWallpaper.prototype.animatedWallpaperId = null;
+ChatAnimatedWallpaper.prototype.dimLevel = null;
+let $oneOfFields;
+Object.defineProperty(ChatAnimatedWallpaper.prototype, "_animatedWallpaperId", {
+get: $util.oneOfGetter($oneOfFields = ["animatedWallpaperId"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatAnimatedWallpaper.prototype, "_dimLevel", {
+get: $util.oneOfGetter($oneOfFields = ["dimLevel"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ChatAnimatedWallpaper.create = function create(properties) {
+return new ChatAnimatedWallpaper(properties);
+};
+ChatAnimatedWallpaper.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.animatedWallpaperId != null && Object.hasOwnProperty.call(m, "animatedWallpaperId"))
+w.uint32(10).string(m.animatedWallpaperId);
+if (m.dimLevel != null && Object.hasOwnProperty.call(m, "dimLevel"))
+w.uint32(21).float(m.dimLevel);
+return w;
+};
+ChatAnimatedWallpaper.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ChatAnimatedWallpaper();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.animatedWallpaperId = r.string();
+break;
+}
+case 2: {
+m.dimLevel = r.float();
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+return m;
+};
+ChatAnimatedWallpaper.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ChatAnimatedWallpaper)
+return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ChatAnimatedWallpaper();
+if (d.animatedWallpaperId != null) {
+m.animatedWallpaperId = String(d.animatedWallpaperId);
+}
+if (d.dimLevel != null) {
+m.dimLevel = Number(d.dimLevel);
+}
+return m;
+};
+ChatAnimatedWallpaper.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.animatedWallpaperId != null && m.hasOwnProperty("animatedWallpaperId")) {
+d.animatedWallpaperId = m.animatedWallpaperId;
+if (o.oneofs)
+d._animatedWallpaperId = "animatedWallpaperId";
+}
+if (m.dimLevel != null && m.hasOwnProperty("dimLevel")) {
+d.dimLevel = o.json && !isFinite(m.dimLevel) ? String(m.dimLevel) : m.dimLevel;
+if (o.oneofs)
+d._dimLevel = "dimLevel";
+}
+return d;
+};
+ChatAnimatedWallpaper.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ChatAnimatedWallpaper.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ChatAnimatedWallpaper";
+};
+return ChatAnimatedWallpaper;
+})();
+Message.ChatThemeSetting = (function() {
+function ChatThemeSetting(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
+this[ks[i]] = p[ks[i]];
+}
+ChatThemeSetting.prototype.settingTimestampMs = null;
+ChatThemeSetting.prototype.clearTheme = null;
+ChatThemeSetting.prototype.colorSchemeId = null;
+ChatThemeSetting.prototype.defaultWallpaper = null;
+ChatThemeSetting.prototype.solidColor = null;
+ChatThemeSetting.prototype.stockImage = null;
+ChatThemeSetting.prototype.customImage = null;
+ChatThemeSetting.prototype.animatedWallpaper = null;
+let $oneOfFields;
+Object.defineProperty(ChatThemeSetting.prototype, "_settingTimestampMs", {
+get: $util.oneOfGetter($oneOfFields = ["settingTimestampMs"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatThemeSetting.prototype, "_clearTheme", {
+get: $util.oneOfGetter($oneOfFields = ["clearTheme"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatThemeSetting.prototype, "_colorSchemeId", {
+get: $util.oneOfGetter($oneOfFields = ["colorSchemeId"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(ChatThemeSetting.prototype, "wallpaper", {
+get: $util.oneOfGetter($oneOfFields = ["defaultWallpaper", "solidColor", "stockImage", "customImage", "animatedWallpaper"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+ChatThemeSetting.create = function create(properties) {
+return new ChatThemeSetting(properties);
+};
+ChatThemeSetting.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.settingTimestampMs != null && Object.hasOwnProperty.call(m, "settingTimestampMs"))
+w.uint32(8).int64(m.settingTimestampMs);
+if (m.clearTheme != null && Object.hasOwnProperty.call(m, "clearTheme"))
+w.uint32(16).bool(m.clearTheme);
+if (m.colorSchemeId != null && Object.hasOwnProperty.call(m, "colorSchemeId"))
+w.uint32(26).string(m.colorSchemeId);
+if (m.defaultWallpaper != null && Object.hasOwnProperty.call(m, "defaultWallpaper"))
+$root.proto.Message.ChatDefaultWallpaper.encode(m.defaultWallpaper, w.uint32(82).fork()).ldelim();
+if (m.solidColor != null && Object.hasOwnProperty.call(m, "solidColor"))
+$root.proto.Message.ChatSolidColorWallpaper.encode(m.solidColor, w.uint32(90).fork()).ldelim();
+if (m.stockImage != null && Object.hasOwnProperty.call(m, "stockImage"))
+$root.proto.Message.ChatStockImageWallpaper.encode(m.stockImage, w.uint32(98).fork()).ldelim();
+if (m.customImage != null && Object.hasOwnProperty.call(m, "customImage"))
+$root.proto.Message.ChatCustomImageWallpaper.encode(m.customImage, w.uint32(106).fork()).ldelim();
+if (m.animatedWallpaper != null && Object.hasOwnProperty.call(m, "animatedWallpaper"))
+$root.proto.Message.ChatAnimatedWallpaper.encode(m.animatedWallpaper, w.uint32(114).fork()).ldelim();
+return w;
+};
+ChatThemeSetting.decode = function decode(r, l, e, n) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ChatThemeSetting();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.settingTimestampMs = r.int64();
+break;
+}
+case 2: {
+m.clearTheme = r.bool();
+break;
+}
+case 3: {
+m.colorSchemeId = r.string();
+break;
+}
+case 10: {
+m.defaultWallpaper = $root.proto.Message.ChatDefaultWallpaper.decode(r, r.uint32(), undefined, n + 1);
+break;
+}
+case 11: {
+m.solidColor = $root.proto.Message.ChatSolidColorWallpaper.decode(r, r.uint32(), undefined, n + 1);
+break;
+}
+case 12: {
+m.stockImage = $root.proto.Message.ChatStockImageWallpaper.decode(r, r.uint32(), undefined, n + 1);
+break;
+}
+case 13: {
+m.customImage = $root.proto.Message.ChatCustomImageWallpaper.decode(r, r.uint32(), undefined, n + 1);
+break;
+}
+case 14: {
+m.animatedWallpaper = $root.proto.Message.ChatAnimatedWallpaper.decode(r, r.uint32(), undefined, n + 1);
+break;
+}
+default:
+r.skipType(t & 7, n);
+break;
+}
+}
+return m;
+};
+ChatThemeSetting.fromObject = function fromObject(d, n) {
+if (d instanceof $root.proto.Message.ChatThemeSetting)
+return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
+var m = new $root.proto.Message.ChatThemeSetting();
+if (d.settingTimestampMs != null) {
+if ($util.Long)
+(m.settingTimestampMs = $util.Long.fromValue(d.settingTimestampMs)).unsigned = false;
+else if (typeof d.settingTimestampMs === "string")
+m.settingTimestampMs = parseInt(d.settingTimestampMs, 10);
+else if (typeof d.settingTimestampMs === "number")
+m.settingTimestampMs = d.settingTimestampMs;
+else if (typeof d.settingTimestampMs === "object")
+m.settingTimestampMs = new $util.LongBits(d.settingTimestampMs.low >>> 0, d.settingTimestampMs.high >>> 0).toNumber();
+}
+if (d.clearTheme != null) {
+m.clearTheme = Boolean(d.clearTheme);
+}
+if (d.colorSchemeId != null) {
+m.colorSchemeId = String(d.colorSchemeId);
+}
+if (d.defaultWallpaper != null) {
+if (typeof d.defaultWallpaper !== "object")
+throw TypeError(".proto.Message.ChatThemeSetting.defaultWallpaper: object expected");
+m.defaultWallpaper = $root.proto.Message.ChatDefaultWallpaper.fromObject(d.defaultWallpaper, n + 1);
+}
+if (d.solidColor != null) {
+if (typeof d.solidColor !== "object")
+throw TypeError(".proto.Message.ChatThemeSetting.solidColor: object expected");
+m.solidColor = $root.proto.Message.ChatSolidColorWallpaper.fromObject(d.solidColor, n + 1);
+}
+if (d.stockImage != null) {
+if (typeof d.stockImage !== "object")
+throw TypeError(".proto.Message.ChatThemeSetting.stockImage: object expected");
+m.stockImage = $root.proto.Message.ChatStockImageWallpaper.fromObject(d.stockImage, n + 1);
+}
+if (d.customImage != null) {
+if (typeof d.customImage !== "object")
+throw TypeError(".proto.Message.ChatThemeSetting.customImage: object expected");
+m.customImage = $root.proto.Message.ChatCustomImageWallpaper.fromObject(d.customImage, n + 1);
+}
+if (d.animatedWallpaper != null) {
+if (typeof d.animatedWallpaper !== "object")
+throw TypeError(".proto.Message.ChatThemeSetting.animatedWallpaper: object expected");
+m.animatedWallpaper = $root.proto.Message.ChatAnimatedWallpaper.fromObject(d.animatedWallpaper, n + 1);
+}
+return m;
+};
+ChatThemeSetting.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.settingTimestampMs != null && m.hasOwnProperty("settingTimestampMs")) {
+if (typeof m.settingTimestampMs === "number")
+d.settingTimestampMs = o.longs === String ? String(m.settingTimestampMs) : m.settingTimestampMs;
+else
+d.settingTimestampMs = o.longs === String ? longToString(m.settingTimestampMs) : o.longs === Number ? longToNumber(m.settingTimestampMs) : m.settingTimestampMs;
+if (o.oneofs)
+d._settingTimestampMs = "settingTimestampMs";
+}
+if (m.clearTheme != null && m.hasOwnProperty("clearTheme")) {
+d.clearTheme = m.clearTheme;
+if (o.oneofs)
+d._clearTheme = "clearTheme";
+}
+if (m.colorSchemeId != null && m.hasOwnProperty("colorSchemeId")) {
+d.colorSchemeId = m.colorSchemeId;
+if (o.oneofs)
+d._colorSchemeId = "colorSchemeId";
+}
+if (m.defaultWallpaper != null && m.hasOwnProperty("defaultWallpaper")) {
+d.defaultWallpaper = $root.proto.Message.ChatDefaultWallpaper.toObject(m.defaultWallpaper, o);
+if (o.oneofs)
+d.wallpaper = "defaultWallpaper";
+}
+if (m.solidColor != null && m.hasOwnProperty("solidColor")) {
+d.solidColor = $root.proto.Message.ChatSolidColorWallpaper.toObject(m.solidColor, o);
+if (o.oneofs)
+d.wallpaper = "solidColor";
+}
+if (m.stockImage != null && m.hasOwnProperty("stockImage")) {
+d.stockImage = $root.proto.Message.ChatStockImageWallpaper.toObject(m.stockImage, o);
+if (o.oneofs)
+d.wallpaper = "stockImage";
+}
+if (m.customImage != null && m.hasOwnProperty("customImage")) {
+d.customImage = $root.proto.Message.ChatCustomImageWallpaper.toObject(m.customImage, o);
+if (o.oneofs)
+d.wallpaper = "customImage";
+}
+if (m.animatedWallpaper != null && m.hasOwnProperty("animatedWallpaper")) {
+d.animatedWallpaper = $root.proto.Message.ChatAnimatedWallpaper.toObject(m.animatedWallpaper, o);
+if (o.oneofs)
+d.wallpaper = "animatedWallpaper";
+}
+return d;
+};
+ChatThemeSetting.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+ChatThemeSetting.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.ChatThemeSetting";
+};
+return ChatThemeSetting;
+})();
 Message.ProtocolMessage = (function() {
 function ProtocolMessage(p) {
 if (p)
 for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
-if (p[ks[i]] != null)
+if (p[ks[i]] != null && ks[i] !== "__proto__")
 this[ks[i]] = p[ks[i]];
 }
 ProtocolMessage.prototype.key = null;
@@ -53513,6 +54341,7 @@ ProtocolMessage.prototype.limitSharing = null;
 ProtocolMessage.prototype.aiPsiMetadata = null;
 ProtocolMessage.prototype.aiQueryFanout = null;
 ProtocolMessage.prototype.memberLabel = null;
+ProtocolMessage.prototype.chatThemeSetting = null;
 let $oneOfFields;
 Object.defineProperty(ProtocolMessage.prototype, "_key", {
 get: $util.oneOfGetter($oneOfFields = ["key"]),
@@ -53610,6 +54439,10 @@ Object.defineProperty(ProtocolMessage.prototype, "_memberLabel", {
 get: $util.oneOfGetter($oneOfFields = ["memberLabel"]),
 set: $util.oneOfSetter($oneOfFields)
 });
+Object.defineProperty(ProtocolMessage.prototype, "_chatThemeSetting", {
+get: $util.oneOfGetter($oneOfFields = ["chatThemeSetting"]),
+set: $util.oneOfSetter($oneOfFields)
+});
 ProtocolMessage.create = function create(properties) {
 return new ProtocolMessage(properties);
 };
@@ -53664,11 +54497,17 @@ if (m.aiQueryFanout != null && Object.hasOwnProperty.call(m, "aiQueryFanout"))
 $root.proto.AIQueryFanout.encode(m.aiQueryFanout, w.uint32(210).fork()).ldelim();
 if (m.memberLabel != null && Object.hasOwnProperty.call(m, "memberLabel"))
 $root.proto.MemberLabel.encode(m.memberLabel, w.uint32(218).fork()).ldelim();
+if (m.chatThemeSetting != null && Object.hasOwnProperty.call(m, "chatThemeSetting"))
+$root.proto.Message.ChatThemeSetting.encode(m.chatThemeSetting, w.uint32(242).fork()).ldelim();
 return w;
 };
-ProtocolMessage.decode = function decode(r, l, e) {
+ProtocolMessage.decode = function decode(r, l, e, n) {
 if (!(r instanceof $Reader))
 r = $Reader.create(r);
+if (n === undefined)
+n = 0;
+if (n > $Reader.recursionLimit)
+throw Error("maximum nesting depth exceeded");
 var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.ProtocolMessage();
 while (r.pos < c) {
 var t = r.uint32();
@@ -53676,7 +54515,7 @@ if (t === e)
 break;
 switch (t >>> 3) {
 case 1: {
-m.key = $root.proto.MessageKey.decode(r, r.uint32());
+m.key = $root.proto.MessageKey.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 2: {
@@ -53692,31 +54531,31 @@ m.ephemeralSettingTimestamp = r.int64();
 break;
 }
 case 6: {
-m.historySyncNotification = $root.proto.Message.HistorySyncNotification.decode(r, r.uint32());
+m.historySyncNotification = $root.proto.Message.HistorySyncNotification.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 7: {
-m.appStateSyncKeyShare = $root.proto.Message.AppStateSyncKeyShare.decode(r, r.uint32());
+m.appStateSyncKeyShare = $root.proto.Message.AppStateSyncKeyShare.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 8: {
-m.appStateSyncKeyRequest = $root.proto.Message.AppStateSyncKeyRequest.decode(r, r.uint32());
+m.appStateSyncKeyRequest = $root.proto.Message.AppStateSyncKeyRequest.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 9: {
-m.initialSecurityNotificationSettingSync = $root.proto.Message.InitialSecurityNotificationSettingSync.decode(r, r.uint32());
+m.initialSecurityNotificationSettingSync = $root.proto.Message.InitialSecurityNotificationSettingSync.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 10: {
-m.appStateFatalExceptionNotification = $root.proto.Message.AppStateFatalExceptionNotification.decode(r, r.uint32());
+m.appStateFatalExceptionNotification = $root.proto.Message.AppStateFatalExceptionNotification.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 11: {
-m.disappearingMode = $root.proto.DisappearingMode.decode(r, r.uint32());
+m.disappearingMode = $root.proto.DisappearingMode.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 14: {
-m.editedMessage = $root.proto.Message.decode(r, r.uint32());
+m.editedMessage = $root.proto.Message.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 15: {
@@ -53724,15 +54563,15 @@ m.timestampMs = r.int64();
 break;
 }
 case 16: {
-m.peerDataOperationRequestMessage = $root.proto.Message.PeerDataOperationRequestMessage.decode(r, r.uint32());
+m.peerDataOperationRequestMessage = $root.proto.Message.PeerDataOperationRequestMessage.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 17: {
-m.peerDataOperationRequestResponseMessage = $root.proto.Message.PeerDataOperationRequestResponseMessage.decode(r, r.uint32());
+m.peerDataOperationRequestResponseMessage = $root.proto.Message.PeerDataOperationRequestResponseMessage.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 18: {
-m.botFeedbackMessage = $root.proto.BotFeedbackMessage.decode(r, r.uint32());
+m.botFeedbackMessage = $root.proto.BotFeedbackMessage.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 19: {
@@ -53740,23 +54579,23 @@ m.invokerJid = r.string();
 break;
 }
 case 20: {
-m.requestWelcomeMessageMetadata = $root.proto.Message.RequestWelcomeMessageMetadata.decode(r, r.uint32());
+m.requestWelcomeMessageMetadata = $root.proto.Message.RequestWelcomeMessageMetadata.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 21: {
-m.mediaNotifyMessage = $root.proto.MediaNotifyMessage.decode(r, r.uint32());
+m.mediaNotifyMessage = $root.proto.MediaNotifyMessage.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 22: {
-m.cloudApiThreadControlNotification = $root.proto.Message.CloudAPIThreadControlNotification.decode(r, r.uint32());
+m.cloudApiThreadControlNotification = $root.proto.Message.CloudAPIThreadControlNotification.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 23: {
-m.lidMigrationMappingSyncMessage = $root.proto.LIDMigrationMappingSyncMessage.decode(r, r.uint32());
+m.lidMigrationMappingSyncMessage = $root.proto.LIDMigrationMappingSyncMessage.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 24: {
-m.limitSharing = $root.proto.LimitSharing.decode(r, r.uint32());
+m.limitSharing = $root.proto.LimitSharing.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 25: {
@@ -53764,28 +54603,36 @@ m.aiPsiMetadata = r.bytes();
 break;
 }
 case 26: {
-m.aiQueryFanout = $root.proto.AIQueryFanout.decode(r, r.uint32());
+m.aiQueryFanout = $root.proto.AIQueryFanout.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 case 27: {
-m.memberLabel = $root.proto.MemberLabel.decode(r, r.uint32());
+m.memberLabel = $root.proto.MemberLabel.decode(r, r.uint32(), undefined, n + 1);
+break;
+}
+case 30: {
+m.chatThemeSetting = $root.proto.Message.ChatThemeSetting.decode(r, r.uint32(), undefined, n + 1);
 break;
 }
 default:
-r.skipType(t & 7);
+r.skipType(t & 7, n);
 break;
 }
 }
 return m;
 };
-ProtocolMessage.fromObject = function fromObject(d) {
+ProtocolMessage.fromObject = function fromObject(d, n) {
 if (d instanceof $root.proto.Message.ProtocolMessage)
 return d;
+if (n === undefined)
+n = 0;
+if (n > $util.recursionLimit)
+throw Error("maximum nesting depth exceeded");
 var m = new $root.proto.Message.ProtocolMessage();
 if (d.key != null) {
 if (typeof d.key !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.key: object expected");
-m.key = $root.proto.MessageKey.fromObject(d.key);
+m.key = $root.proto.MessageKey.fromObject(d.key, n + 1);
 }
 switch (d.type) {
 default:
@@ -53902,6 +54749,10 @@ case "MESSAGE_UNSCHEDULE":
 case 32:
 m.type = 32;
 break;
+case "CHAT_THEME_SETTING":
+case 34:
+m.type = 34;
+break;
 }
 if (d.ephemeralExpiration != null) {
 m.ephemeralExpiration = d.ephemeralExpiration >>> 0;
@@ -53919,37 +54770,37 @@ m.ephemeralSettingTimestamp = new $util.LongBits(d.ephemeralSettingTimestamp.low
 if (d.historySyncNotification != null) {
 if (typeof d.historySyncNotification !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.historySyncNotification: object expected");
-m.historySyncNotification = $root.proto.Message.HistorySyncNotification.fromObject(d.historySyncNotification);
+m.historySyncNotification = $root.proto.Message.HistorySyncNotification.fromObject(d.historySyncNotification, n + 1);
 }
 if (d.appStateSyncKeyShare != null) {
 if (typeof d.appStateSyncKeyShare !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.appStateSyncKeyShare: object expected");
-m.appStateSyncKeyShare = $root.proto.Message.AppStateSyncKeyShare.fromObject(d.appStateSyncKeyShare);
+m.appStateSyncKeyShare = $root.proto.Message.AppStateSyncKeyShare.fromObject(d.appStateSyncKeyShare, n + 1);
 }
 if (d.appStateSyncKeyRequest != null) {
 if (typeof d.appStateSyncKeyRequest !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.appStateSyncKeyRequest: object expected");
-m.appStateSyncKeyRequest = $root.proto.Message.AppStateSyncKeyRequest.fromObject(d.appStateSyncKeyRequest);
+m.appStateSyncKeyRequest = $root.proto.Message.AppStateSyncKeyRequest.fromObject(d.appStateSyncKeyRequest, n + 1);
 }
 if (d.initialSecurityNotificationSettingSync != null) {
 if (typeof d.initialSecurityNotificationSettingSync !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.initialSecurityNotificationSettingSync: object expected");
-m.initialSecurityNotificationSettingSync = $root.proto.Message.InitialSecurityNotificationSettingSync.fromObject(d.initialSecurityNotificationSettingSync);
+m.initialSecurityNotificationSettingSync = $root.proto.Message.InitialSecurityNotificationSettingSync.fromObject(d.initialSecurityNotificationSettingSync, n + 1);
 }
 if (d.appStateFatalExceptionNotification != null) {
 if (typeof d.appStateFatalExceptionNotification !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.appStateFatalExceptionNotification: object expected");
-m.appStateFatalExceptionNotification = $root.proto.Message.AppStateFatalExceptionNotification.fromObject(d.appStateFatalExceptionNotification);
+m.appStateFatalExceptionNotification = $root.proto.Message.AppStateFatalExceptionNotification.fromObject(d.appStateFatalExceptionNotification, n + 1);
 }
 if (d.disappearingMode != null) {
 if (typeof d.disappearingMode !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.disappearingMode: object expected");
-m.disappearingMode = $root.proto.DisappearingMode.fromObject(d.disappearingMode);
+m.disappearingMode = $root.proto.DisappearingMode.fromObject(d.disappearingMode, n + 1);
 }
 if (d.editedMessage != null) {
 if (typeof d.editedMessage !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.editedMessage: object expected");
-m.editedMessage = $root.proto.Message.fromObject(d.editedMessage);
+m.editedMessage = $root.proto.Message.fromObject(d.editedMessage, n + 1);
 }
 if (d.timestampMs != null) {
 if ($util.Long)
@@ -53964,17 +54815,17 @@ m.timestampMs = new $util.LongBits(d.timestampMs.low >>> 0, d.timestampMs.high >
 if (d.peerDataOperationRequestMessage != null) {
 if (typeof d.peerDataOperationRequestMessage !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.peerDataOperationRequestMessage: object expected");
-m.peerDataOperationRequestMessage = $root.proto.Message.PeerDataOperationRequestMessage.fromObject(d.peerDataOperationRequestMessage);
+m.peerDataOperationRequestMessage = $root.proto.Message.PeerDataOperationRequestMessage.fromObject(d.peerDataOperationRequestMessage, n + 1);
 }
 if (d.peerDataOperationRequestResponseMessage != null) {
 if (typeof d.peerDataOperationRequestResponseMessage !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.peerDataOperationRequestResponseMessage: object expected");
-m.peerDataOperationRequestResponseMessage = $root.proto.Message.PeerDataOperationRequestResponseMessage.fromObject(d.peerDataOperationRequestResponseMessage);
+m.peerDataOperationRequestResponseMessage = $root.proto.Message.PeerDataOperationRequestResponseMessage.fromObject(d.peerDataOperationRequestResponseMessage, n + 1);
 }
 if (d.botFeedbackMessage != null) {
 if (typeof d.botFeedbackMessage !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.botFeedbackMessage: object expected");
-m.botFeedbackMessage = $root.proto.BotFeedbackMessage.fromObject(d.botFeedbackMessage);
+m.botFeedbackMessage = $root.proto.BotFeedbackMessage.fromObject(d.botFeedbackMessage, n + 1);
 }
 if (d.invokerJid != null) {
 m.invokerJid = String(d.invokerJid);
@@ -53982,27 +54833,27 @@ m.invokerJid = String(d.invokerJid);
 if (d.requestWelcomeMessageMetadata != null) {
 if (typeof d.requestWelcomeMessageMetadata !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.requestWelcomeMessageMetadata: object expected");
-m.requestWelcomeMessageMetadata = $root.proto.Message.RequestWelcomeMessageMetadata.fromObject(d.requestWelcomeMessageMetadata);
+m.requestWelcomeMessageMetadata = $root.proto.Message.RequestWelcomeMessageMetadata.fromObject(d.requestWelcomeMessageMetadata, n + 1);
 }
 if (d.mediaNotifyMessage != null) {
 if (typeof d.mediaNotifyMessage !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.mediaNotifyMessage: object expected");
-m.mediaNotifyMessage = $root.proto.MediaNotifyMessage.fromObject(d.mediaNotifyMessage);
+m.mediaNotifyMessage = $root.proto.MediaNotifyMessage.fromObject(d.mediaNotifyMessage, n + 1);
 }
 if (d.cloudApiThreadControlNotification != null) {
 if (typeof d.cloudApiThreadControlNotification !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.cloudApiThreadControlNotification: object expected");
-m.cloudApiThreadControlNotification = $root.proto.Message.CloudAPIThreadControlNotification.fromObject(d.cloudApiThreadControlNotification);
+m.cloudApiThreadControlNotification = $root.proto.Message.CloudAPIThreadControlNotification.fromObject(d.cloudApiThreadControlNotification, n + 1);
 }
 if (d.lidMigrationMappingSyncMessage != null) {
 if (typeof d.lidMigrationMappingSyncMessage !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.lidMigrationMappingSyncMessage: object expected");
-m.lidMigrationMappingSyncMessage = $root.proto.LIDMigrationMappingSyncMessage.fromObject(d.lidMigrationMappingSyncMessage);
+m.lidMigrationMappingSyncMessage = $root.proto.LIDMigrationMappingSyncMessage.fromObject(d.lidMigrationMappingSyncMessage, n + 1);
 }
 if (d.limitSharing != null) {
 if (typeof d.limitSharing !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.limitSharing: object expected");
-m.limitSharing = $root.proto.LimitSharing.fromObject(d.limitSharing);
+m.limitSharing = $root.proto.LimitSharing.fromObject(d.limitSharing, n + 1);
 }
 if (d.aiPsiMetadata != null) {
 if (typeof d.aiPsiMetadata === "string")
@@ -54013,12 +54864,17 @@ m.aiPsiMetadata = d.aiPsiMetadata;
 if (d.aiQueryFanout != null) {
 if (typeof d.aiQueryFanout !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.aiQueryFanout: object expected");
-m.aiQueryFanout = $root.proto.AIQueryFanout.fromObject(d.aiQueryFanout);
+m.aiQueryFanout = $root.proto.AIQueryFanout.fromObject(d.aiQueryFanout, n + 1);
 }
 if (d.memberLabel != null) {
 if (typeof d.memberLabel !== "object")
 throw TypeError(".proto.Message.ProtocolMessage.memberLabel: object expected");
-m.memberLabel = $root.proto.MemberLabel.fromObject(d.memberLabel);
+m.memberLabel = $root.proto.MemberLabel.fromObject(d.memberLabel, n + 1);
+}
+if (d.chatThemeSetting != null) {
+if (typeof d.chatThemeSetting !== "object")
+throw TypeError(".proto.Message.ProtocolMessage.chatThemeSetting: object expected");
+m.chatThemeSetting = $root.proto.Message.ChatThemeSetting.fromObject(d.chatThemeSetting, n + 1);
 }
 return m;
 };
@@ -54152,6 +55008,11 @@ d.memberLabel = $root.proto.MemberLabel.toObject(m.memberLabel, o);
 if (o.oneofs)
 d._memberLabel = "memberLabel";
 }
+if (m.chatThemeSetting != null && m.hasOwnProperty("chatThemeSetting")) {
+d.chatThemeSetting = $root.proto.Message.ChatThemeSetting.toObject(m.chatThemeSetting, o);
+if (o.oneofs)
+d._chatThemeSetting = "chatThemeSetting";
+}
 return d;
 };
 ProtocolMessage.prototype.toJSON = function toJSON() {
@@ -54192,6 +55053,7 @@ values[valuesById[28] = "AI_PSI_METADATA"] = 28;
 values[valuesById[29] = "AI_QUERY_FANOUT"] = 29;
 values[valuesById[30] = "GROUP_MEMBER_LABEL_CHANGE"] = 30;
 values[valuesById[32] = "MESSAGE_UNSCHEDULE"] = 32;
+values[valuesById[34] = "CHAT_THEME_SETTING"] = 34;
 return values;
 })();
 return ProtocolMessage;

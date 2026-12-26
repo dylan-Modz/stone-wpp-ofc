@@ -463,3 +463,28 @@ await stone.sendBloksWidget(jid, { component: 'Column', children: [
 
 A renderização e a entrega de eventos dependem do cliente receptor. O método não realiza ações de seguir canais automaticamente.
 
+
+
+## Temas compartilhados — integração para validação
+
+Esta branch contém a implementação do protocolo nativo de tema compartilhado.
+Não é uma confirmação de disponibilidade em todos os dispositivos: o
+WhatsApp libera o recurso gradualmente e o ACK confirma apenas o transporte.
+Teste primeiro em uma conversa e em um grupo próprios. A Stone exige que a
+conta conectada seja administradora para alterar o tema de um grupo.
+
+```js
+await stone.setChatTheme(jid, {
+  colorScheme: 'Pink',
+  wallpaper: { type: 'solid', light: '#FCE4EC', dark: '#4B2032', doodle: true }
+})
+await stone.clearChatTheme(jid)
+```
+
+Use o JID de uma conversa privada ou grupo. O fundo é uma cor nativa, não
+uma imagem enviada como mensagem. As cores acima são exemplos, não capturas
+do catálogo visual do WhatsApp. O tema padrão pode variar conforme o aparelho.
+
+Referência técnica dos campos: protocolo público waE2E, revisão 6986d8707c02;
+utilização do envelope media / chat_theme documentada nas implementações públicas.
+Teste local: `npm run test:themes`. A aplicação em Android/iOS ainda não foi validada.
