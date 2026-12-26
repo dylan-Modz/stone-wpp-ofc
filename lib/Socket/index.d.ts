@@ -74,8 +74,8 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     };
     issuePrivacyTokens: (jids: string[], timestamp?: number) => Promise<any>;
     assertSessions: (jids: string[], force?: boolean) => Promise<boolean>;
-    setChatTheme: (jid: string, theme: import('./stone-chat-themes.js').StoneChatTheme) => Promise<import('./stone-chat-themes.js').StoneChatThemeResult>;
-    clearChatTheme: (jid: string) => Promise<import('./stone-chat-themes.js').StoneChatThemeResult>;
+    setChatTheme: (jid: string, theme: import('./themes.js').StoneChatTheme) => Promise<import('./themes.js').StoneChatThemeResult>;
+    clearChatTheme: (jid: string) => Promise<import('./themes.js').StoneChatThemeResult>;
     relayMessage: (jid: string, message: import("../index.js").proto.IMessage, { messageId: msgId, participant, additionalAttributes, additionalNodes, useUserDevicesCache, useCachedGroupMetadata, statusJidList }: import("../index.js").MessageRelayOptions) => Promise<string>;
     sendReceipt: (jid: string, participant: string | undefined, messageIds: string[], type: import("../index.js").MessageReceiptType) => Promise<void>;
     sendReceipts: (keys: import("../index.js").WAMessageKey[], type: import("../index.js").MessageReceiptType) => Promise<void>;

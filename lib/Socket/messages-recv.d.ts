@@ -17,8 +17,8 @@ export declare const makeMessagesRecvSocket: (config: SocketConfig) => {
     };
     issuePrivacyTokens: (jids: string[], timestamp?: number) => Promise<any>;
     assertSessions: (jids: string[], force?: boolean) => Promise<boolean>;
-    setChatTheme: (jid: string, theme: import('./stone-chat-themes.js').StoneChatTheme) => Promise<import('./stone-chat-themes.js').StoneChatThemeResult>;
-    clearChatTheme: (jid: string) => Promise<import('./stone-chat-themes.js').StoneChatThemeResult>;
+    setChatTheme: (jid: string, theme: import('./themes.js').StoneChatTheme) => Promise<import('./themes.js').StoneChatThemeResult>;
+    clearChatTheme: (jid: string) => Promise<import('./themes.js').StoneChatThemeResult>;
     relayMessage: (jid: string, message: proto.IMessage, { messageId: msgId, participant, additionalAttributes, additionalNodes, useUserDevicesCache, useCachedGroupMetadata, statusJidList }: MessageRelayOptions) => Promise<string>;
     sendReceipt: (jid: string, participant: string | undefined, messageIds: string[], type: MessageReceiptType) => Promise<void>;
     sendReceipts: (keys: WAMessageKey[], type: MessageReceiptType) => Promise<void>;
