@@ -7,7 +7,7 @@
 <br>
 
 <a href="https://stone-wpp.kodrava.app/">
-  <img src="https://raw.githubusercontent.com/Yoshirukkj/Download-/main/1b2li6.jpg" alt="Banner oficial Stone WPP — clique para acessar a documentação" width="800" />
+  <img src="./assets/stone-banner.png" alt="Banner oficial Stone WPP — clique para acessar a documentação" width="800" />
 </a>
 
 <br><br>
