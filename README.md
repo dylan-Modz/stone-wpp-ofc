@@ -1,12 +1,12 @@
 <div align="center">
 
-<a href="https://stone-wpp.squareweb.app/">
+<a href="https://stone-wpp.kodrava.app/">
   <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=31&pause=1000&color=00BFFF&center=true&vCenter=true&width=760&lines=STONE+WPP;DOCUMENTA%C3%87%C3%83O+OFICIAL;CRIADO+POR+DYLAN+MODZ" alt="STONE WPP — Documentação Oficial" />
 </a>
 
 <br>
 
-<a href="https://stone-wpp.squareweb.app/">
+<a href="https://stone-wpp.kodrava.app/">
   <img src="https://raw.githubusercontent.com/Yoshirukkj/Download-/main/1b2li6.jpg" alt="Banner oficial Stone WPP — clique para acessar a documentação" width="800" />
 </a>
 
@@ -24,13 +24,13 @@
 
 <br><br>
 
-<a href="https://stone-wpp.squareweb.app/">
+<a href="https://stone-wpp.kodrava.app/">
   <img src="https://img.shields.io/badge/ACESSAR-DOCUMENTA%C3%87%C3%83O%20OFICIAL-00BFFF?style=for-the-badge&labelColor=111820&logo=readthedocs&logoColor=white" alt="ACESSAR DOCUMENTAÇÃO OFICIAL STONE WPP">
 </a>
 
 <br>
 
-**[📖 Clique aqui para abrir o site completo da documentação](https://stone-wpp.squareweb.app/)**
+**[📖 Clique aqui para abrir o site completo da documentação](https://stone-wpp.kodrava.app/)**
 
 <sub>Guias, referências, comandos, explicações e exemplos de uso organizados no site.</sub>
 
@@ -367,7 +367,7 @@ await stone.sendMessage(canal, { delete: post.key })
 
 O site oficial concentra os guias, exemplos e referências das funções disponíveis na Stone WPP.
 
-**[📖 Acessar a documentação completa](https://stone-wpp.squareweb.app/)**
+**[📖 Acessar a documentação completa](https://stone-wpp.kodrava.app/)**
 
 | Área | O que você encontra |
 | :--- | :--- |
@@ -413,7 +413,7 @@ stone.ev.on('connection.update', ({ connection }) => {
 })
 ```
 
-Para explorar os métodos e exemplos de integração, consulte a **[documentação oficial](https://stone-wpp.squareweb.app/)**.
+Para explorar os métodos e exemplos de integração, consulte a **[documentação oficial](https://stone-wpp.kodrava.app/)**.
 
 ---
 
@@ -421,7 +421,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 | Recurso | Endereço |
 | :--- | :--- |
-| 📖 **Documentação completa** | **[stone-wpp.squareweb.app](https://stone-wpp.squareweb.app/)** |
+| 📖 **Documentação completa** | **[stone-wpp.kodrava.app](https://stone-wpp.kodrava.app/)** |
 | 📦 **Pacote npm** | [@stone-wpp/ofc](https://www.npmjs.com/package/@stone-wpp/ofc) |
 | 🛠️ **Código-fonte** | [GitHub — Stone WPP](https://github.com/dylan-Modz/stone-wpp-ofc) |
 | 🐛 **Erros e sugestões** | [GitHub Issues](https://github.com/dylan-Modz/stone-wpp-ofc/issues) |
@@ -446,7 +446,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 <br>
 
-<a href="https://stone-wpp.squareweb.app/"><img src="https://img.shields.io/badge/VER%20TODAS%20AS-DOCUMENTA%C3%87%C3%95ES-00BFFF?style=for-the-badge&labelColor=111820" alt="Ver documentação completa"></a>
+<a href="https://stone-wpp.kodrava.app/"><img src="https://img.shields.io/badge/VER%20TODAS%20AS-DOCUMENTA%C3%87%C3%95ES-00BFFF?style=for-the-badge&labelColor=111820" alt="Ver documentação completa"></a>
 
 **STONE WPP • Conecte. Desenvolva. Evolua.**
 
