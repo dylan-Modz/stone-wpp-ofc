@@ -18,14 +18,14 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.5-65E600?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.5 do código no GitHub"></a>
-<img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=65E600" alt="Node.js 20 ou superior">
-<img src="https://img.shields.io/badge/LICENSE-MIT-65E600?style=for-the-badge&labelColor=111820" alt="Licença MIT">
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="./assets/badges/version.svg" alt="Versão 1.1.5 do código no GitHub"></a>
+<img src="./assets/badges/node.svg" alt="Node.js 20 ou superior">
+<img src="./assets/badges/license.svg" alt="Licença MIT">
 
 <br><br>
 
 <a href="https://stone-wpp.kodrava.app/">
-  <img src="https://img.shields.io/badge/ACESSAR-DOCUMENTA%C3%87%C3%83O%20OFICIAL-65E600?style=for-the-badge&labelColor=111820&logo=readthedocs&logoColor=white" alt="ACESSAR DOCUMENTAÇÃO OFICIAL STONE WPP">
+  <img src="./assets/badges/docs.svg" alt="ACESSAR DOCUMENTAÇÃO OFICIAL STONE WPP">
 </a>
 
 <br>
@@ -438,7 +438,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 **Criador e mantenedor da Stone WPP**
 
-<img src="https://img.shields.io/badge/STONE%20WPP-65E600?style=for-the-badge&labelColor=111820" alt="Stone WPP" />
+<img src="./assets/badges/stone.svg" alt="Stone WPP" />
 
 <br><br>
 
@@ -446,7 +446,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 <br>
 
-<a href="https://stone-wpp.kodrava.app/"><img src="https://img.shields.io/badge/VER%20TODAS%20AS-DOCUMENTA%C3%87%C3%95ES-65E600?style=for-the-badge&labelColor=111820" alt="Ver documentação completa"></a>
+<a href="https://stone-wpp.kodrava.app/"><img src="./assets/badges/all-docs.svg" alt="Ver documentação completa"></a>
 
 **STONE WPP • Conecte. Desenvolva. Evolua.**
 
