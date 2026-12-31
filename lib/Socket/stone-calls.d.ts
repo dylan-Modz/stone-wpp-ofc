@@ -17,10 +17,12 @@ export interface StoneCallInfo {
   reRing: boolean
   latencyMs: number | null
   isGroupCall: boolean
+  isVoiceChat?: boolean
   isVideo: boolean
   date: Date
   stateData: { state: string; endReason?: string }
 }
+export interface StoneVoiceChat { groupJid: string; callId: string; callCreator: string }
 export interface StoneCallCapabilities {
   sharedSocket: true
   incomingEvents: true
@@ -32,6 +34,7 @@ export interface StoneCallCapabilities {
   startCall: boolean
   acceptCall: boolean
   joinCall: boolean
+  voiceChats: boolean
   liveAudio: boolean
   audioFiles: boolean
   videoMedia: boolean
@@ -43,6 +46,8 @@ export interface StoneCalls {
   on(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
   once(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
   off(event: StoneCallMediaEvent, handler: (payload: StoneCallMediaPayload) => void): StoneCalls
+  on(event: 'voice_chat', handler: (room: StoneVoiceChat) => void): StoneCalls
+  off(event: 'voice_chat', handler: (room: StoneVoiceChat) => void): StoneCalls
   enableVoip(options?: { maxConcurrentCalls?: number; useRawUdpTransport?: boolean; logLevel?: string; participantAudio?: boolean }): Promise<StoneCallCapabilities>
   getVoipStatus(): { initialized: boolean; initializing: boolean; transport: string | null; transportFallback: boolean; lastCallState: { state: string; endReason: string | null } | null; error: { code: string; message: string } | null }
   getCapabilities(): StoneCallCapabilities
@@ -59,6 +64,11 @@ export interface StoneCalls {
   /** Disponíveis SOMENTE depois de enableVoip() concluir com o motor de mídia carregado. */
   startCall(options: { peerJid?: string; groupJid?: string; participants?: Array<{ jid: string; devices?: string[] }>; isVideo?: boolean; audioFile?: string }): Promise<string>
   startGroupCall(options: { groupJid: string; participants: Array<{ jid: string; devices?: string[] }>; isVideo?: boolean; audioFile?: string }): Promise<string>
+  /** Abre a sala de voz do grupo sem tocar para ninguém. Experimental. */
+  startVoiceChat(groupJid: string): Promise<string>
+  /** Entra na sala de voz que alguém abriu no grupo. Experimental. */
+  joinVoiceChat(groupJid: string): Promise<string>
+  getVoiceChat(groupJid: string): (StoneVoiceChat & { joined: boolean }) | null
   acceptCall(callId: string): Promise<void>
   joinCall(callId: string): Promise<void>
   leaveCall(callId: string): Promise<void>
