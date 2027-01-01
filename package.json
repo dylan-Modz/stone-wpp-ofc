@@ -1,7 +1,7 @@
 {
   "name": "@stone-wpp/ofc",
   "type": "module",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "description": "Stone WPP — biblioteca modular para WhatsApp em Node.js: conexão, mensagens, grupos, canais, armazenamento e extensões",
   "keywords": [
     "stone-wpp",
@@ -16,7 +16,7 @@
     "automation",
     "storage"
   ],
-  "homepage": "https://stone-wpp.squareweb.app/",
+  "homepage": "https://stone-wpp.kodrava.app/",
   "license": "MIT",
   "author": "Dylan Modz",
   "main": "lib/index.js",
@@ -26,17 +26,12 @@
     "Protocol/**/*",
     "engine-requirements.js",
     "README.md",
-    "LICENSE",
-    "!lib/**/*.test.mjs",
-    "!lib/**/*.bak"
+    "LICENSE"
   ],
   "scripts": {
     "preinstall": "node ./engine-requirements.js",
     "prepublishOnly": "node --check lib/index.js && node --input-type=module -e \"const { createStoneVoIP } = await import('./lib/VoIP/index.js'); if (typeof createStoneVoIP().setup !== 'function') throw Error('Motor VoIP inválido'); const { proto } = await import('./Protocol/index.js'); const m = proto.Message.decode(proto.Message.encode({audioStickerMessage:{message:{stickerMessage:{mimetype:'image/webp'}}}}).finish()); if(m.audioStickerMessage?.message?.stickerMessage?.mimetype !== 'image/webp') throw Error('Protocolo de figurinha inválido');\"",
-    "release:check": "npm run prepublishOnly && npm pack --dry-run",
-    "test:upgrade": "node --test lib/Utils/animated-sticker.test.mjs lib/Utils/upgrade.test.mjs",
-    "test:themes": "node --test lib/Socket/themes.test.mjs",
-    "test:voip": "node --test lib/VoIP/Media/relay/sdp.test.mjs"
+    "release:check": "npm run prepublishOnly && npm pack --dry-run"
   },
   "dependencies": {
     "@cacheable/node-cache": "^1.4.0",

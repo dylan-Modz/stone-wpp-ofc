@@ -171,4 +171,3 @@ export interface GroupMethods {
 }
 export declare const extractGroupMetadata: (result: BinaryNode) => GroupMetadata;
 export type GroupsSocket = ReturnType<typeof makeGroupsSocket>;
-//# sourceMappingURL=groups.d.ts.map

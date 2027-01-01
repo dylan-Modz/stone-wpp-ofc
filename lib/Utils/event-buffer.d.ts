@@ -33,4 +33,3 @@ type StoneWPPBufferableEventEmitter = StoneWPPEventEmitter & {
  */
 export declare const makeEventBuffer: (logger: ILogger) => StoneWPPBufferableEventEmitter;
 export {};
-//# sourceMappingURL=event-buffer.d.ts.map

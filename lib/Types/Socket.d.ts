@@ -142,4 +142,3 @@ export type SocketConfig = {
     enableAutoPlaceholderResend?: boolean;
     makeSignalRepository: (auth: SignalAuthState, logger: ILogger, pnToLIDFunc?: (jids: string[]) => Promise<LIDMapping[] | undefined>) => SignalRepositoryWithLIDStore;
 };
-//# sourceMappingURL=Socket.d.ts.map

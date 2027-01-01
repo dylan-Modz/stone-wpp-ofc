@@ -317,4 +317,3 @@ export interface StoneWPPEventEmitter {
     removeAllListeners<T extends keyof StoneWPPEventMap>(event: T): void;
     emit<T extends keyof StoneWPPEventMap>(event: T, arg: StoneWPPEventMap[T]): boolean;
 }
-//# sourceMappingURL=Events.d.ts.map

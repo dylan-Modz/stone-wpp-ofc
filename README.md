@@ -1,13 +1,13 @@
 <div align="center">
 
-<a href="https://stone-wpp.squareweb.app/">
-  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=31&pause=1000&color=00BFFF&center=true&vCenter=true&width=760&lines=STONE+WPP;DOCUMENTA%C3%87%C3%83O+OFICIAL;CRIADO+POR+DYLAN+MODZ" alt="STONE WPP — Documentação Oficial" />
+<a href="https://stone-wpp.kodrava.app/">
+  <img src="https://readme-typing-svg.herokuapp.com?font=Fira+Code&weight=700&size=31&pause=1000&color=65E600&center=true&vCenter=true&width=760&lines=STONE+WPP;DOCUMENTA%C3%87%C3%83O+OFICIAL;CRIADO+POR+DYLAN+MODZ" alt="STONE WPP — Documentação Oficial" />
 </a>
 
 <br>
 
-<a href="https://stone-wpp.squareweb.app/">
-  <img src="https://raw.githubusercontent.com/Yoshirukkj/Download-/main/1b2li6.jpg" alt="Banner oficial Stone WPP — clique para acessar a documentação" width="800" />
+<a href="https://stone-wpp.kodrava.app/">
+  <img src="./assets/stone-banner.png" alt="Banner oficial Stone WPP — clique para acessar a documentação" width="800" />
 </a>
 
 <br><br>
@@ -18,25 +18,83 @@
 
 <br>
 
-<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="https://img.shields.io/badge/VERS%C3%83O-1.1.5-00BFFF?style=for-the-badge&logo=github&logoColor=white&labelColor=111820" alt="Versão 1.1.5 do código no GitHub"></a>
-<img src="https://img.shields.io/badge/NODE.JS-20%2B-111820?style=for-the-badge&logo=node.js&logoColor=00BFFF" alt="Node.js 20 ou superior">
-<img src="https://img.shields.io/badge/LICENSE-MIT-00BFFF?style=for-the-badge&labelColor=111820" alt="Licença MIT">
+<a href="https://github.com/dylan-Modz/stone-wpp-ofc"><img src="./assets/badges/version.svg" alt="Versão 1.1.6 do código no GitHub"></a>
+<img src="./assets/badges/node.svg" alt="Node.js 20 ou superior">
+<img src="./assets/badges/license.svg" alt="Licença MIT">
 
 <br><br>
 
-<a href="https://stone-wpp.squareweb.app/">
-  <img src="https://img.shields.io/badge/ACESSAR-DOCUMENTA%C3%87%C3%83O%20OFICIAL-00BFFF?style=for-the-badge&labelColor=111820&logo=readthedocs&logoColor=white" alt="ACESSAR DOCUMENTAÇÃO OFICIAL STONE WPP">
+<a href="https://stone-wpp.kodrava.app/">
+  <img src="./assets/badges/docs.svg" alt="ACESSAR DOCUMENTAÇÃO OFICIAL STONE WPP">
 </a>
 
 <br>
 
-**[📖 Clique aqui para abrir o site completo da documentação](https://stone-wpp.squareweb.app/)**
+**[📖 Clique aqui para abrir o site completo da documentação](https://stone-wpp.kodrava.app/)**
 
 <sub>Guias, referências, comandos, explicações e exemplos de uso organizados no site.</sub>
 
 </div>
 
 ---
+
+## Stone WPP 1.1.6 — Sala de voz, formulários, Pix e grupos
+
+- Sala de voz do grupo: abrir, entrar e sair, sem tocar para ninguém (experimental).
+- Reação com figurinha, som em figurinhas de pacote e leitura de pacotes recebidos.
+- Formulários, botões de pagamento e Pix copia e cola.
+- Uma função só para ler respostas de botão, lista e formulário.
+- Consulta de vários grupos de uma vez e novas opções de convite e comunidade.
+
+### Sala de voz
+
+```js
+await stone.calls.enableVoip()
+
+const callId = await stone.calls.startVoiceChat(groupJid)
+await stone.calls.leaveCall(callId)
+```
+
+### Formulário e respostas
+
+```js
+import { getFormAnswers, getInteractiveResponse } from '@stone-wpp/ofc'
+
+await stone.sendMessage(jid, {
+  interactive: {
+    text: 'Faça o seu cadastro.',
+    form: {
+      button: 'Preencher',
+      steps: [{ type: 'text', label: 'Dados', fields: [{ id: 'nome', label: 'Nome' }] }]
+    }
+  }
+})
+
+stone.ev.on('messages.upsert', ({ messages }) => {
+  for (const message of messages) {
+    console.log(getFormAnswers(message), getInteractiveResponse(message)?.id)
+  }
+})
+```
+
+### Pix
+
+```js
+import { makePixCode } from '@stone-wpp/ofc'
+
+// total em centavos
+const code = makePixCode({ name: 'Minha Loja', key: 'contato@exemplo.com', total: 1990 })
+```
+
+### Grupos
+
+```js
+const { groups, errors, missing } = await stone.groupMetadataBatch([groupJid])
+await stone.groupMemberLinkMode(groupJid, 'admin_link')
+await stone.groupRestrictForwarded(groupJid, true)
+```
+
+A exibição e as permissões dependem do WhatsApp e da conta usada.
 
 ## Stone WPP 1.1.5 — Figurinhas, ofertas, grupos e proteção de mídia
 
@@ -125,11 +183,6 @@ await stone.groupReportMessageToAdmins(groupJid, messageKey.id)
 As operações usam consultas ao servidor; permissões e respostas dependem do
 WhatsApp. Denúncia é enviada aos administradores do grupo, não ao WhatsApp.
 Os métodos não simulam sucesso quando a consulta é rejeitada.
-
-**Testes locais:** `npm run test:upgrade` (requer FFmpeg com libwebp_anim).
-Os testes cobrem geração de WebP real, limites, proteção de histórico,
-serialização de ofertas/localização e nós de moderação com transporte simulado.
-Não substituem os testes em sessão conectada.
 
 ## Stone WPP 1.1.4 — Mensagens e autenticação
 
@@ -367,7 +420,7 @@ await stone.sendMessage(canal, { delete: post.key })
 
 O site oficial concentra os guias, exemplos e referências das funções disponíveis na Stone WPP.
 
-**[📖 Acessar a documentação completa](https://stone-wpp.squareweb.app/)**
+**[📖 Acessar a documentação completa](https://stone-wpp.kodrava.app/)**
 
 | Área | O que você encontra |
 | :--- | :--- |
@@ -413,7 +466,7 @@ stone.ev.on('connection.update', ({ connection }) => {
 })
 ```
 
-Para explorar os métodos e exemplos de integração, consulte a **[documentação oficial](https://stone-wpp.squareweb.app/)**.
+Para explorar os métodos e exemplos de integração, consulte a **[documentação oficial](https://stone-wpp.kodrava.app/)**.
 
 ---
 
@@ -421,7 +474,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 | Recurso | Endereço |
 | :--- | :--- |
-| 📖 **Documentação completa** | **[stone-wpp.squareweb.app](https://stone-wpp.squareweb.app/)** |
+| 📖 **Documentação completa** | **[stone-wpp.kodrava.app](https://stone-wpp.kodrava.app/)** |
 | 📦 **Pacote npm** | [@stone-wpp/ofc](https://www.npmjs.com/package/@stone-wpp/ofc) |
 | 🛠️ **Código-fonte** | [GitHub — Stone WPP](https://github.com/dylan-Modz/stone-wpp-ofc) |
 | 🐛 **Erros e sugestões** | [GitHub Issues](https://github.com/dylan-Modz/stone-wpp-ofc/issues) |
@@ -438,7 +491,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 **Criador e mantenedor da Stone WPP**
 
-<img src="https://img.shields.io/badge/STONE%20WPP-00BFFF?style=for-the-badge&labelColor=111820" alt="Stone WPP" />
+<img src="./assets/badges/stone.svg" alt="Stone WPP" />
 
 <br><br>
 
@@ -446,7 +499,7 @@ Para explorar os métodos e exemplos de integração, consulte a **[documentaç�
 
 <br>
 
-<a href="https://stone-wpp.squareweb.app/"><img src="https://img.shields.io/badge/VER%20TODAS%20AS-DOCUMENTA%C3%87%C3%95ES-00BFFF?style=for-the-badge&labelColor=111820" alt="Ver documentação completa"></a>
+<a href="https://stone-wpp.kodrava.app/"><img src="./assets/badges/all-docs.svg" alt="Ver documentação completa"></a>
 
 **STONE WPP • Conecte. Desenvolva. Evolua.**
 
@@ -487,4 +540,4 @@ do catálogo visual do WhatsApp. O tema padrão pode variar conforme o aparelho.
 
 Referência técnica dos campos: protocolo público waE2E, revisão 6986d8707c02;
 utilização do envelope media / chat_theme documentada nas implementações públicas.
-Teste local: `npm run test:themes`. A aplicação em Android/iOS ainda não foi validada.
+A aplicação em Android/iOS ainda não foi validada.

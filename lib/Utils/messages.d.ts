@@ -99,4 +99,3 @@ export declare const getStickerReaction: (message: proto.IMessage | null | undef
 /** Lê as respostas de um formulário; aceita a mensagem recebida ou o conteúdo dela. */
 export declare const getFormAnswers: (message: WAMessage | proto.IMessage | null | undefined) => Record<string, string | string[]> | undefined;
 export {};
-//# sourceMappingURL=messages.d.ts.map

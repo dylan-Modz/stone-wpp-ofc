@@ -286,4 +286,3 @@ export interface CommunityMethods {
     communityReviewSuggestions(parent: string, suggestions: { id: string; owner?: string }[], action: 'approve' | 'reject' | 'cancel'): Promise<{ id: string; owner?: string; status: string }[]>;
 }
 export declare const extractCommunityMetadata: (result: BinaryNode) => GroupMetadata;
-//# sourceMappingURL=communities.d.ts.map

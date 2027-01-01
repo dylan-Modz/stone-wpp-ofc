@@ -34,4 +34,3 @@ export declare function aesEncrypWithIV(buffer: Buffer, key: Buffer, IV: Buffer)
 export declare function hmacSign(buffer: Buffer | Uint8Array, key: Buffer | Uint8Array, variant?: 'sha256' | 'sha512'): Buffer<ArrayBufferLike>;
 export declare function sha256(buffer: Buffer): Buffer<ArrayBufferLike>;
 export declare function derivePairingCodeKey(pairingCode: string, salt: Buffer): Promise<Buffer>;
-//# sourceMappingURL=crypto.d.ts.map
