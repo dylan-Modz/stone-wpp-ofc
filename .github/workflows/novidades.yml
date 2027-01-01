@@ -16,4 +16,5 @@ jobs:
       - run: npm run test:voip
       - run: npm run test:upgrade
       - run: node --input-type=module -e "const m=await import('./lib/index.js');for(const k of ['getStickerReaction','getFormAnswers','makePixCode','makeNonAdminMessageCheck'])if(typeof m[k]!=='function')throw Error(k);console.log('exports ok')"
-      - run: npx -y -p typescript@5 tsc --noEmit --skipLibCheck false --strict --module nodenext --moduleResolution nodenext --target es2022 lib/index.d.ts || true
+      - run: npm install --no-save --no-audit --no-fund typescript@5 @types/node@22
+      - run: npx tsc --noEmit --skipLibCheck --module nodenext --moduleResolution nodenext --target es2022 --types node .github/tipos.ts
