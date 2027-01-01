@@ -90,6 +90,7 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
     sendReceipt: (jid: string, participant: string | undefined, messageIds: string[], type: import("../Types/index.js").MessageReceiptType) => Promise<void>;
     sendReceipts: (keys: WAMessageKey[], type: import("../Types/index.js").MessageReceiptType) => Promise<void>;
     readMessages: (keys: WAMessageKey[]) => Promise<void>;
+    markPlayed: (key: WAMessageKey) => Promise<void>;
     refreshMediaConn: (forceGet?: boolean) => Promise<import("../Types/index.js").MediaConnInfo>;
     getMediaHost: () => string;
     waUploadToServer: import("../Types/index.js").WAMediaUploadFunction;
@@ -277,5 +278,12 @@ export declare const makeCommunitiesSocket: (config: SocketConfig) => {
     fetchAccountReachoutTimelock: () => Promise<import("../Types/index.js").ReachoutTimelockState>;
     fetchNewChatMessageCap: () => Promise<import("../Types/index.js").NewChatMessageCapInfo>;
 };
+export interface CommunityMethods {
+    communityJoinGroup(parent: string, child: string, kind?: 'sub_group' | 'default_sub_group'): Promise<{ jid: string; outcome: 'joined' | 'pending' }>;
+    communityTransferOwnership(parent: string, newOwner: string): Promise<void>;
+    communityAllowMemberGroupCreation(parent: string, allowed: boolean): Promise<void>;
+    communitySuggestGroup(parent: string, proposal: { subject: string; description?: string; restrict?: boolean; announce?: boolean; joinApprovalMode?: boolean; memberAddMode?: 'all_member_add' | 'admin_add' }): Promise<{ id: string; parentGroupId: string; subject: string; owner: string; creation?: number }>;
+    communityReviewSuggestions(parent: string, suggestions: { id: string; owner?: string }[], action: 'approve' | 'reject' | 'cancel'): Promise<{ id: string; owner?: string; status: string }[]>;
+}
 export declare const extractCommunityMetadata: (result: BinaryNode) => GroupMetadata;
 //# sourceMappingURL=communities.d.ts.map

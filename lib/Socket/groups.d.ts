@@ -159,6 +159,16 @@ export declare const makeGroupsSocket: (config: SocketConfig) => {
     fetchAccountReachoutTimelock: () => Promise<import("../Types/index.js").ReachoutTimelockState>;
     fetchNewChatMessageCap: () => Promise<import("../Types/index.js").NewChatMessageCapInfo>;
 };
+export type MemberResult = { jid: string; status: string };
+export interface GroupMethods {
+    groupMetadataBatch(jids: string[]): Promise<{ groups: Record<string, GroupMetadata>; errors: MemberResult[]; truncated: { jid: string; size: number }[]; missing: string[] }>;
+    groupMemberLinkMode(jid: string, mode: 'admin_link' | 'all_member_link'): Promise<void>;
+    groupMemberShareHistoryMode(jid: string, mode: 'admin_share' | 'all_member_share'): Promise<void>;
+    groupRestrictForwarded(jid: string, enabled: boolean): Promise<void>;
+    groupCancelMembershipRequests(jid: string, participants: string[]): Promise<MemberResult[]>;
+    groupGetInviteInfoV4(invite: proto.Message.IGroupInviteMessage, inviter: string): Promise<GroupMetadata>;
+    groupInvitePicture(source: { jid: string; code: string } | { invite: proto.Message.IGroupInviteMessage; inviter: string }, type?: 'preview' | 'image'): Promise<string | undefined>;
+}
 export declare const extractGroupMetadata: (result: BinaryNode) => GroupMetadata;
 export type GroupsSocket = ReturnType<typeof makeGroupsSocket>;
 //# sourceMappingURL=groups.d.ts.map

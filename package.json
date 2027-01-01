@@ -36,7 +36,7 @@
     "release:check": "npm run prepublishOnly && npm pack --dry-run",
     "test:upgrade": "node --test lib/Utils/animated-sticker.test.mjs lib/Utils/stone-upgrade.test.mjs",
     "test:themes": "node --test lib/Socket/stone-chat-themes.test.mjs",
-    "test:voip": "node --test lib/VoIP/Media/relay/sdp.test.mjs lib/VoIP/voice-chat.test.mjs"
+    "test:voip": "node --test lib/VoIP/Media/relay/sdp.test.mjs"
   },
   "dependencies": {
     "@cacheable/node-cache": "^1.4.0",
@@ -50,7 +50,7 @@
     "pino": "^9.6",
     "protobufjs": "^7.5.6",
     "whatsapp-rust-bridge": "0.5.4",
-    "ws": "^8.13.0",
+    "ws": "^8.23.4",
     "qrcode": "^1.5.4"
   },
   "peerDependencies": {

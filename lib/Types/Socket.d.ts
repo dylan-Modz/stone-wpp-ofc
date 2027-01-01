@@ -136,6 +136,10 @@ export type SocketConfig = {
     getMessage: (key: WAMessageKey) => Promise<proto.IMessage | undefined>;
     /** cached group metadata, use to prevent redundant requests to WA & speed up msg sending */
     cachedGroupMetadata: (jid: string) => Promise<GroupMetadata | undefined>;
+    /** Ignora mensagens que apps modificados enviam em grupo só de admins. Precisa de `cachedGroupMetadata`. */
+    dropNonAdminMessages?: boolean;
+    /** `false` impede pedir automaticamente ao celular as mensagens que faltam. */
+    enableAutoPlaceholderResend?: boolean;
     makeSignalRepository: (auth: SignalAuthState, logger: ILogger, pnToLIDFunc?: (jids: string[]) => Promise<LIDMapping[] | undefined>) => SignalRepositoryWithLIDStore;
 };
 //# sourceMappingURL=Socket.d.ts.map
