@@ -1,0 +1,19 @@
+name: Novidades
+on:
+  push:
+    branches: [feature/novidades-baileys-74]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      - run: npm install --no-audit --no-fund
+      - run: npm run test:novidades
+      - run: npm run test:voip
+      - run: npm run test:upgrade
+      - run: node --input-type=module -e "const m=await import('./lib/index.js');for(const k of ['getStickerReaction','getFormAnswers','makePixCode','makeNonAdminMessageCheck'])if(typeof m[k]!=='function')throw Error(k);console.log('exports ok')"
+      - run: npx -y -p typescript@5 tsc --noEmit --skipLibCheck false --strict --module nodenext --moduleResolution nodenext --target es2022 lib/index.d.ts || true

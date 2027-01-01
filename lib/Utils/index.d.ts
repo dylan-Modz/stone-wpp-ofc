@@ -23,3 +23,5 @@ export * from './stanza-ack.js';
 export * from "./use-sqlite-auth-state.js";
 export * from "./sticker-pack.js";
 export * from "./animated-sticker.js";
+/** Gera o Pix copia e cola. `total` em centavos. */
+export declare const makePixCode: (options: { name: string; key: string; total?: number; referenceId?: string }) => string;

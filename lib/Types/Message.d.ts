@@ -23,6 +23,8 @@ export type WAMessageKey = proto.IMessageKey & {
     server_id?: string;
     addressingMode?: string;
     isViewOnce?: boolean;
+    /** Aparelho que enviou uma mensagem recebida: 0 é o celular, outro número é um aparelho conectado. */
+    device?: number;
 };
 export type WATextMessage = proto.Message.IExtendedTextMessage;
 export type WAContextInfo = proto.IContextInfo;
@@ -93,6 +95,12 @@ export type PollMessageOptions = {
     name: string;
     selectableCount?: number;
     values: string[];
+    /** Transforma em quiz: a resposta certa, igual em `values`. O WhatsApp oferece quiz em canais. */
+    correctAnswer?: string;
+    /** Deixa as pessoas adicionarem opções à enquete. */
+    allowAddOption?: boolean;
+    /** Esconde o nome de quem votou. */
+    hideParticipantName?: boolean;
     contentType?: 'TEXT' | 'IMAGE';
     optionImageHashes?: Uint8Array[];
     /** 32 byte message secret to encrypt poll selections */
@@ -165,6 +173,8 @@ export type InteractiveButtonItem = {
     name?: string;
     type?: string;
     buttonParamsJson?: string | Record<string, unknown>;
+    /** Em botão de link: abre a página dentro do WhatsApp. */
+    webview?: boolean;
     id?: string;
     buttonId?: string;
     texto?: string;
@@ -203,16 +213,31 @@ export type InteractiveButtonOptions = {
     jpegThumbnail?: string;
     width?: number;
     height?: number;
-    buttons?: InteractiveButtonItem[];
-    interactiveButtons?: InteractiveButtonItem[];
+    buttons?: (InteractiveButtonItem | PaymentButton)[];
+    interactiveButtons?: (InteractiveButtonItem | PaymentButton)[];
     messageParamsJson?: string;
     messageVersion?: number;
     /** Oferta nativa; a exibição do cartão depende do cliente. */
     limitedTimeOffer?: { text: string; copyCode?: string; url?: string; expirationTime?: number | Date };
+    /** Formulário na conversa; não combina com outros botões. */
+    form?: FormOptions;
     contextInfo?: proto.IContextInfo;
     mentions?: string[];
     mentionAll?: boolean;
 };
+export type FormOption = { id: string; title: string };
+export type FormQuestion = { id: string; label: string; options: FormOption[]; multiple?: boolean; allowCustomAnswer?: boolean; default?: string | string[] };
+export type FormStep = (FormQuestion & { type: 'choice'; button?: string }) | (Omit<FormQuestion, 'options'> & { type: 'pills'; button?: string; options: (FormOption & { followUps?: FormQuestion[] })[] }) | { type: 'text'; label: string; button?: string; fields: { id: string; label: string; required?: boolean; default?: string }[] };
+/** Formulário na conversa, de 1 a 3 etapas. Leia a resposta com `getFormAnswers(msg)`. */
+export type FormOptions = { button: string; steps: FormStep[] };
+export type PixKeyType = 'CPF' | 'CNPJ' | 'PHONE' | 'EMAIL' | 'EVP';
+export type PaymentMethod = { type: 'pix_key'; name: string; key: string; keyType: PixKeyType } | { type: 'pix_code'; code: string; name: string; key: string; keyType: PixKeyType } | { type: 'boleto'; digitableLine: string } | { type: 'payment_link'; url: string };
+/** Valores sempre em centavos: 4990 é R$ 49,90. */
+export type PaymentButton = { type: 'pix_key'; name: string; key: string; keyType: PixKeyType; note?: string; referenceId?: string }
+    | { type: 'review_and_pay'; methods: PaymentMethod[]; currency: string; total?: number; goods?: 'physical-goods' | 'digital-goods'; note?: string; referenceId?: string; order?: { items: { id?: string; name: string; amount: number; quantity: number }[]; status?: string; subtotal?: number; tax?: number; shipping?: number; discount?: number } }
+    | { type: 'payment_request'; text: string; method: PaymentMethod; total?: number; currency?: string }
+    | { type: 'order_status'; referenceId: string; status: string; description?: string; payment?: { status: string; timestamp?: Date } }
+    | { type: 'payment_reminder'; url: string; text: string; title: string; amountDue?: string; amountDueLabel?: string; dueDate?: string; dueDateLabel?: string; account?: string; overdue?: boolean };
 export type InteractiveMessageContent = InteractiveButtonOptions & {
     interactive: true | InteractiveButtonOptions;
 };
@@ -246,7 +271,7 @@ export type GroupInviteInfo = {
 export type WASendableProduct = Omit<proto.Message.ProductMessage.IProductSnapshot, 'productImage'> & {
     productImage: WAMediaUpload;
 };
-export type StickerPackSticker = { data: WAMediaUpload; emojis?: string[]; accessibilityLabel?: string };
+export type StickerPackSticker = { data: WAMediaUpload; emojis?: string[]; accessibilityLabel?: string; /** Som da figurinha: até 10 s e 256 KB. MP3 e outros são convertidos com FFmpeg. */ audio?: WAMediaUpload };
 export type StickerPackOptions = { name: string; publisher: string; cover: WAMediaUpload; stickers: StickerPackSticker[]; description?: string; packId?: string };
 export type ReplyButtonsOptions = { text: string; footer?: string; header?: Pick<InteractiveButtonOptions,'title'|'image'|'video'|'document'|'mimetype'|'fileName'>; buttons: ({id:string;text:string}|proto.Message.ButtonsMessage.IButton)[] };
 export type AnyRegularMessageContent = ({ replyButtons: ReplyButtonsOptions } & Mentionable & Contextable) | { stickerPack: StickerPackOptions } | ButtonsMessageContent | InteractiveMessageContent | (({
@@ -267,6 +292,9 @@ export type AnyRegularMessageContent = ({ replyButtons: ReplyButtonsOptions } & 
     location: WALocationMessage;
 } | {
     react: proto.Message.IReactionMessage;
+} | {
+    /** Reage com uma figurinha (WebP). Apague a mensagem enviada para remover. */
+    stickerReaction: { key: WAMessageKey; sticker: WAMediaUpload; isAnimated?: boolean; width?: number; height?: number };
 } | {
     buttonReply: ButtonReplyInfo;
     type: 'template' | 'plain';

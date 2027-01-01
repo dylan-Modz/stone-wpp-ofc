@@ -1,6 +1,11 @@
 
 import $protobuf from "protobufjs/minimal.js";
-const $Reader = $protobuf.Reader, $Writer = $protobuf.Writer, $util = $protobuf.util;
+const $Reader = $protobuf.Reader, $Writer = $protobuf.Writer;
+// Base64 inválido decodifica menos bytes do que o reservado: a memória nova vem zerada
+// para nunca enviar restos do processo junto da mensagem (GHSA-fx4p-8mp6-vxg4).
+const $util = Object.create($protobuf.util, {
+newBuffer: { value: (size) => typeof size === "number" ? Buffer.alloc(size) : $protobuf.util.newBuffer(size) }
+});
 const $root = $protobuf.roots["default"] || ($protobuf.roots["default"] = {});
 function longToString(value, unsigned) {
 if (typeof value === "string") {
@@ -31735,6 +31740,7 @@ Message.prototype.questionResponseMessage = null;
 Message.prototype.statusQuotedMessage = null;
 Message.prototype.statusStickerInteractionMessage = null;
 Message.prototype.pollCreationMessageV5 = null;
+Message.prototype.pollCreationMessageV6 = null;
 Message.prototype.newsletterFollowerInviteMessageV2 = null;
 Message.prototype.pollResultSnapshotMessageV3 = null;
 let $oneOfFields;
@@ -32126,6 +32132,10 @@ Object.defineProperty(Message.prototype, "_pollResultSnapshotMessageV3", {
 get: $util.oneOfGetter($oneOfFields = ["pollResultSnapshotMessageV3"]),
 set: $util.oneOfSetter($oneOfFields)
 });
+Object.defineProperty(Message.prototype, "_pollCreationMessageV6", {
+get: $util.oneOfGetter($oneOfFields = ["pollCreationMessageV6"]),
+set: $util.oneOfSetter($oneOfFields)
+});
 Message.create = function create(properties) {
 return new Message(properties);
 };
@@ -32326,6 +32336,8 @@ if (m.newsletterFollowerInviteMessageV2 != null && Object.hasOwnProperty.call(m,
 $root.proto.Message.NewsletterFollowerInviteMessage.encode(m.newsletterFollowerInviteMessageV2, w.uint32(906).fork()).ldelim();
 if (m.pollResultSnapshotMessageV3 != null && Object.hasOwnProperty.call(m, "pollResultSnapshotMessageV3"))
 $root.proto.Message.PollResultSnapshotMessage.encode(m.pollResultSnapshotMessageV3, w.uint32(914).fork()).ldelim();
+if (m.pollCreationMessageV6 != null && Object.hasOwnProperty.call(m, "pollCreationMessageV6"))
+$root.proto.Message.PollCreationMessage.encode(m.pollCreationMessageV6, w.uint32(954).fork()).ldelim();
 return w;
 };
 Message.decode = function decode(r, l, e) {
@@ -32723,6 +32735,10 @@ break;
 }
 case 114: {
 m.pollResultSnapshotMessageV3 = $root.proto.Message.PollResultSnapshotMessage.decode(r, r.uint32());
+break;
+}
+case 119: {
+m.pollCreationMessageV6 = $root.proto.Message.PollCreationMessage.decode(r, r.uint32());
 break;
 }
 default:
@@ -33219,6 +33235,11 @@ if (typeof d.pollResultSnapshotMessageV3 !== "object")
 throw TypeError(".proto.Message.pollResultSnapshotMessageV3: object expected");
 m.pollResultSnapshotMessageV3 = $root.proto.Message.PollResultSnapshotMessage.fromObject(d.pollResultSnapshotMessageV3);
 }
+if (d.pollCreationMessageV6 != null) {
+if (typeof d.pollCreationMessageV6 !== "object")
+throw TypeError(".proto.Message.pollCreationMessageV6: object expected");
+m.pollCreationMessageV6 = $root.proto.Message.PollCreationMessage.fromObject(d.pollCreationMessageV6);
+}
 return m;
 };
 Message.toObject = function toObject(m, o) {
@@ -33709,6 +33730,11 @@ if (m.pollResultSnapshotMessageV3 != null && m.hasOwnProperty("pollResultSnapsho
 d.pollResultSnapshotMessageV3 = $root.proto.Message.PollResultSnapshotMessage.toObject(m.pollResultSnapshotMessageV3, o);
 if (o.oneofs)
 d._pollResultSnapshotMessageV3 = "pollResultSnapshotMessageV3";
+}
+if (m.pollCreationMessageV6 != null && m.hasOwnProperty("pollCreationMessageV6")) {
+d.pollCreationMessageV6 = $root.proto.Message.PollCreationMessage.toObject(m.pollCreationMessageV6, o);
+if (o.oneofs)
+d._pollCreationMessageV6 = "pollCreationMessageV6";
 }
 return d;
 };
@@ -51906,6 +51932,8 @@ PollCreationMessage.prototype.contextInfo = null;
 PollCreationMessage.prototype.pollContentType = null;
 PollCreationMessage.prototype.pollType = null;
 PollCreationMessage.prototype.correctAnswer = null;
+PollCreationMessage.prototype.hideParticipantName = null;
+PollCreationMessage.prototype.allowAddOption = null;
 let $oneOfFields;
 Object.defineProperty(PollCreationMessage.prototype, "_encKey", {
 get: $util.oneOfGetter($oneOfFields = ["encKey"]),
@@ -51935,6 +51963,14 @@ Object.defineProperty(PollCreationMessage.prototype, "_correctAnswer", {
 get: $util.oneOfGetter($oneOfFields = ["correctAnswer"]),
 set: $util.oneOfSetter($oneOfFields)
 });
+Object.defineProperty(PollCreationMessage.prototype, "_hideParticipantName", {
+get: $util.oneOfGetter($oneOfFields = ["hideParticipantName"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(PollCreationMessage.prototype, "_allowAddOption", {
+get: $util.oneOfGetter($oneOfFields = ["allowAddOption"]),
+set: $util.oneOfSetter($oneOfFields)
+});
 PollCreationMessage.create = function create(properties) {
 return new PollCreationMessage(properties);
 };
@@ -51959,6 +51995,10 @@ if (m.pollType != null && Object.hasOwnProperty.call(m, "pollType"))
 w.uint32(56).int32(m.pollType);
 if (m.correctAnswer != null && Object.hasOwnProperty.call(m, "correctAnswer"))
 $root.proto.Message.PollCreationMessage.Option.encode(m.correctAnswer, w.uint32(66).fork()).ldelim();
+if (m.hideParticipantName != null && Object.hasOwnProperty.call(m, "hideParticipantName"))
+w.uint32(80).bool(m.hideParticipantName);
+if (m.allowAddOption != null && Object.hasOwnProperty.call(m, "allowAddOption"))
+w.uint32(88).bool(m.allowAddOption);
 return w;
 };
 PollCreationMessage.decode = function decode(r, l, e) {
@@ -52002,6 +52042,14 @@ break;
 }
 case 8: {
 m.correctAnswer = $root.proto.Message.PollCreationMessage.Option.decode(r, r.uint32());
+break;
+}
+case 10: {
+m.hideParticipantName = r.bool();
+break;
+}
+case 11: {
+m.allowAddOption = r.bool();
 break;
 }
 default:
@@ -52083,6 +52131,12 @@ if (typeof d.correctAnswer !== "object")
 throw TypeError(".proto.Message.PollCreationMessage.correctAnswer: object expected");
 m.correctAnswer = $root.proto.Message.PollCreationMessage.Option.fromObject(d.correctAnswer);
 }
+if (d.hideParticipantName != null) {
+m.hideParticipantName = Boolean(d.hideParticipantName);
+}
+if (d.allowAddOption != null) {
+m.allowAddOption = Boolean(d.allowAddOption);
+}
 return m;
 };
 PollCreationMessage.toObject = function toObject(m, o) {
@@ -52132,6 +52186,16 @@ if (m.correctAnswer != null && m.hasOwnProperty("correctAnswer")) {
 d.correctAnswer = $root.proto.Message.PollCreationMessage.Option.toObject(m.correctAnswer, o);
 if (o.oneofs)
 d._correctAnswer = "correctAnswer";
+}
+if (m.hideParticipantName != null && m.hasOwnProperty("hideParticipantName")) {
+d.hideParticipantName = m.hideParticipantName;
+if (o.oneofs)
+d._hideParticipantName = "hideParticipantName";
+}
+if (m.allowAddOption != null && m.hasOwnProperty("allowAddOption")) {
+d.allowAddOption = m.allowAddOption;
+if (o.oneofs)
+d._allowAddOption = "allowAddOption";
 }
 return d;
 };
@@ -57945,6 +58009,7 @@ Sticker.prototype.emojis = $util.emptyArray;
 Sticker.prototype.accessibilityLabel = null;
 Sticker.prototype.isLottie = null;
 Sticker.prototype.mimetype = null;
+Sticker.prototype.audio = null;
 let $oneOfFields;
 Object.defineProperty(Sticker.prototype, "_fileName", {
 get: $util.oneOfGetter($oneOfFields = ["fileName"]),
@@ -57964,6 +58029,10 @@ set: $util.oneOfSetter($oneOfFields)
 });
 Object.defineProperty(Sticker.prototype, "_mimetype", {
 get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(Sticker.prototype, "_audio", {
+get: $util.oneOfGetter($oneOfFields = ["audio"]),
 set: $util.oneOfSetter($oneOfFields)
 });
 Sticker.create = function create(properties) {
@@ -57986,6 +58055,8 @@ if (m.isLottie != null && Object.hasOwnProperty.call(m, "isLottie"))
 w.uint32(40).bool(m.isLottie);
 if (m.mimetype != null && Object.hasOwnProperty.call(m, "mimetype"))
 w.uint32(50).string(m.mimetype);
+if (m.audio != null && Object.hasOwnProperty.call(m, "audio"))
+$root.proto.Message.StickerPackMessage.Sticker.Audio.encode(m.audio, w.uint32(66).fork()).ldelim();
 return w;
 };
 Sticker.decode = function decode(r, l, e) {
@@ -58023,6 +58094,10 @@ case 6: {
 m.mimetype = r.string();
 break;
 }
+case 8: {
+m.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.decode(r, r.uint32());
+break;
+}
 default:
 r.skipType(t & 7);
 break;
@@ -58056,6 +58131,11 @@ m.isLottie = Boolean(d.isLottie);
 }
 if (d.mimetype != null) {
 m.mimetype = String(d.mimetype);
+}
+if (d.audio != null) {
+if (typeof d.audio !== "object")
+throw TypeError(".proto.Message.StickerPackMessage.Sticker.audio: object expected");
+m.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.fromObject(d.audio);
 }
 return m;
 };
@@ -58097,6 +58177,11 @@ d.mimetype = m.mimetype;
 if (o.oneofs)
 d._mimetype = "mimetype";
 }
+if (m.audio != null && m.hasOwnProperty("audio")) {
+d.audio = $root.proto.Message.StickerPackMessage.Sticker.Audio.toObject(m.audio, o);
+if (o.oneofs)
+d._audio = "audio";
+}
 return d;
 };
 Sticker.prototype.toJSON = function toJSON() {
@@ -58108,6 +58193,121 @@ typeUrlPrefix = "type.googleapis.com";
 }
 return typeUrlPrefix + "/proto.Message.StickerPackMessage.Sticker";
 };
+Sticker.Audio = (function() {
+function Audio(p) {
+if (p)
+for (var ks = Object.keys(p), i = 0; i < ks.length; ++i)
+if (p[ks[i]] != null)
+this[ks[i]] = p[ks[i]];
+}
+Audio.prototype.fileName = null;
+Audio.prototype.mimetype = null;
+Audio.prototype.fileSha256 = null;
+let $oneOfFields;
+Object.defineProperty(Audio.prototype, "_fileName", {
+get: $util.oneOfGetter($oneOfFields = ["fileName"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(Audio.prototype, "_mimetype", {
+get: $util.oneOfGetter($oneOfFields = ["mimetype"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Object.defineProperty(Audio.prototype, "_fileSha256", {
+get: $util.oneOfGetter($oneOfFields = ["fileSha256"]),
+set: $util.oneOfSetter($oneOfFields)
+});
+Audio.create = function create(properties) {
+return new Audio(properties);
+};
+Audio.encode = function encode(m, w) {
+if (!w)
+w = $Writer.create();
+if (m.fileName != null && Object.hasOwnProperty.call(m, "fileName"))
+w.uint32(10).string(m.fileName);
+if (m.mimetype != null && Object.hasOwnProperty.call(m, "mimetype"))
+w.uint32(26).string(m.mimetype);
+if (m.fileSha256 != null && Object.hasOwnProperty.call(m, "fileSha256"))
+w.uint32(18).bytes(m.fileSha256);
+return w;
+};
+Audio.decode = function decode(r, l, e) {
+if (!(r instanceof $Reader))
+r = $Reader.create(r);
+var c = l === undefined ? r.len : r.pos + l, m = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+while (r.pos < c) {
+var t = r.uint32();
+if (t === e)
+break;
+switch (t >>> 3) {
+case 1: {
+m.fileName = r.string();
+break;
+}
+case 3: {
+m.mimetype = r.string();
+break;
+}
+case 2: {
+m.fileSha256 = r.bytes();
+break;
+}
+default:
+r.skipType(t & 7);
+break;
+}
+}
+return m;
+};
+Audio.fromObject = function fromObject(d) {
+if (d instanceof $root.proto.Message.StickerPackMessage.Sticker.Audio)
+return d;
+var m = new $root.proto.Message.StickerPackMessage.Sticker.Audio();
+if (d.fileName != null) {
+m.fileName = String(d.fileName);
+}
+if (d.mimetype != null) {
+m.mimetype = String(d.mimetype);
+}
+if (d.fileSha256 != null) {
+if (typeof d.fileSha256 === "string")
+$util.base64.decode(d.fileSha256, m.fileSha256 = $util.newBuffer($util.base64.length(d.fileSha256)), 0);
+else if (d.fileSha256.length >= 0)
+m.fileSha256 = d.fileSha256;
+}
+return m;
+};
+Audio.toObject = function toObject(m, o) {
+if (!o)
+o = {};
+var d = {};
+if (m.fileName != null && m.hasOwnProperty("fileName")) {
+d.fileName = m.fileName;
+if (o.oneofs)
+d._fileName = "fileName";
+}
+if (m.mimetype != null && m.hasOwnProperty("mimetype")) {
+d.mimetype = m.mimetype;
+if (o.oneofs)
+d._mimetype = "mimetype";
+}
+if (m.fileSha256 != null && m.hasOwnProperty("fileSha256")) {
+d.fileSha256 = o.bytes === String ? $util.base64.encode(m.fileSha256, 0, m.fileSha256.length) : o.bytes === Array ? Array.prototype.slice.call(m.fileSha256) : m.fileSha256;
+if (o.oneofs)
+d._fileSha256 = "fileSha256";
+}
+return d;
+};
+Audio.prototype.toJSON = function toJSON() {
+return this.constructor.toObject(this, $protobuf.util.toJSONOptions);
+};
+Audio.getTypeUrl = function getTypeUrl(typeUrlPrefix) {
+if (typeUrlPrefix === undefined) {
+typeUrlPrefix = "type.googleapis.com";
+}
+return typeUrlPrefix + "/proto.Message.StickerPackMessage.Sticker.Audio";
+};
+return Audio;
+})();
 return Sticker;
 })();
 StickerPackMessage.StickerPackOrigin = (function() {
