@@ -74,8 +74,8 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     };
     issuePrivacyTokens: (jids: string[], timestamp?: number) => Promise<any>;
     assertSessions: (jids: string[], force?: boolean) => Promise<boolean>;
-    setChatTheme: (jid: string, theme: import('./stone-chat-themes.js').StoneChatTheme) => Promise<import('./stone-chat-themes.js').StoneChatThemeResult>;
-    clearChatTheme: (jid: string) => Promise<import('./stone-chat-themes.js').StoneChatThemeResult>;
+    setChatTheme: (jid: string, theme: import('./themes.js').StoneChatTheme) => Promise<import('./themes.js').StoneChatThemeResult>;
+    clearChatTheme: (jid: string) => Promise<import('./themes.js').StoneChatThemeResult>;
     relayMessage: (jid: string, message: import("../index.js").proto.IMessage, { messageId: msgId, participant, additionalAttributes, additionalNodes, useUserDevicesCache, useCachedGroupMetadata, statusJidList }: import("../index.js").MessageRelayOptions) => Promise<string>;
     sendReceipt: (jid: string, participant: string | undefined, messageIds: string[], type: import("../index.js").MessageReceiptType) => Promise<void>;
     sendReceipts: (keys: import("../index.js").WAMessageKey[], type: import("../index.js").MessageReceiptType) => Promise<void>;
@@ -268,5 +268,5 @@ declare const makeWASocket: (config: UserFacingSocketConfig) => {
     }[] | undefined>;
     fetchAccountReachoutTimelock: () => Promise<import("../index.js").ReachoutTimelockState>;
     fetchNewChatMessageCap: () => Promise<import("../index.js").NewChatMessageCapInfo>;
-} & import('./stone-sync-queries.js').StoneSyncQueryMethods & import('./groups.js').GroupMethods & import('./communities.js').CommunityMethods & import('./stone-message-actions.js').StoneMessageActions & import('./stone-account-queries.js').StoneAccountQueryMethods & import('./stone-group-queries.js').StoneGroupQueryMethods & import('./stone-channel-queries.js').StoneChannelQueryMethods & import('./stone-usernames.js').StoneUsernameMethods & import('./stone-features.js').StoneAdditionalMethods & import('./group-protection.js').GroupProtectionMethods & { calls: import('./stone-calls.js').StoneCalls };
+} & import('./sync.js').StoneSyncQueryMethods & import('./groups.js').GroupMethods & import('./communities.js').CommunityMethods & import('./actions.js').StoneMessageActions & import('./account.js').StoneAccountQueryMethods & import('./queries.js').StoneGroupQueryMethods & import('./channels.js').StoneChannelQueryMethods & import('./usernames.js').StoneUsernameMethods & import('./features.js').StoneAdditionalMethods & import('./group-protection.js').GroupProtectionMethods & { calls: import('../VoIP/calls.js').StoneCalls };
 export default makeWASocket;
